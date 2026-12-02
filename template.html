@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Компьютерлік модельдеу</title>
+<meta name="description" content="«Компьютерлік модельдеу» пәнінің 10 зертханалық жұмысы: теория, интерактивті демо, Google Colab коды және дәптер үлгісі. KZ / RU.">
+<meta name="theme-color" content="#0d0d0d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="kezdeisoq® — Компьютерлік модельдеу">
+<meta property="og:description" content="10 зертхана: теория, демо, Colab коды, дәптер, қорғау сұрақтары. KZ / RU.">
+<meta property="og:image" content="https://abikenoverasyl1.github.io/kezdeisoq/thumb.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="artifact-thumbnail" href="thumb.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0d0d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, a quiet lab instrument for students
+   IDEA: a measuring instrument for randomness: coordinates, points, traces
+   PICTURE: hero video of moving coordinate markers + live simulations per lab
+   COLOUR and TYPE: near-black ground, white ink, grey second lines; Inter Tight, JetBrains Mono for code
+   LAYOUT: centred hero, ruled cell grids, lab pages with sticky section links */
+:root{color-scheme:dark;--bg:#0d0d0d;--bg2:#121212;--card:#151515;--line:#1f1f1f;--line2:#2a2a2a;--ink:#f1f1f1;--mid:#9a9a9a;--dim:#8d8d8d;--ok:#7ee0b0;--bad:#ff8a7a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{position:sticky;top:0;z-index:20;background:rgba(13,13,13,.82);backdrop-filter:blur(12px);border-bottom:1px solid transparent}
+header.top.sc{border-bottom-color:var(--line)}
+.bar{display:flex;align-items:center;gap:16px;height:60px}
+.logo{font-weight:500;font-size:20px;letter-spacing:-.03em;text-decoration:none}
+.logo sup{font-size:11px;margin-left:1px}
+.nav{display:flex;gap:26px;margin:0 auto;font-size:14px}
+.nav a{text-decoration:none;color:#d6d6d6;padding:10px 2px}.nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:9px;font:500 14px "Inter Tight",system-ui,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--line2);background:#161616;color:var(--ink)}
+.btn:hover{background:#1d1d1d}
+.btn.lt{background:linear-gradient(#f4f4f4,#cfcfcf);color:#111;border-color:#fff}
+.btn.lt:hover{background:#fff}
+.btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:2px}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.04}
+h2{font-size:clamp(26px,3.6vw,36px);line-height:1.08}
+h3{font-size:18px;letter-spacing:-.02em;line-height:1.3}
+.g{color:var(--mid)}
+p{margin:0}
+.lead{color:#bdbdbd;font-size:17px;max-width:60ch}
+/* hero */
+.hero{position:relative;text-align:center;padding-top:clamp(70px,11vw,130px)}
+.hero h1{position:relative;z-index:2}
+.hero .lead{margin:18px auto 0;position:relative;z-index:2;font-size:16px}
+.hero .cta{margin-top:22px;display:flex;gap:10px;justify-content:center;position:relative;z-index:2}
+.vid{position:relative;margin:-10px auto 0;max-width:1100px;aspect-ratio:736/330;background:var(--bg);isolation:isolate;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 50% 45%,#000 35%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 50% 45%,#000 35%,transparent 75%)}
+.vid video{position:relative;filter:contrast(1.9) brightness(1.15);width:100%;height:100%;object-fit:cover;object-position:50% 30%;mix-blend-mode:screen;display:block}
+.vid::before{content:"";position:absolute;left:10%;right:10%;bottom:0;height:58%;background:radial-gradient(circle,rgba(255,255,255,.9) .9px,transparent 1.4px) 0 0/6px 6px;-webkit-mask-image:radial-gradient(ellipse 50% 100% at 50% 100%,rgba(0,0,0,.18) 40%,rgba(0,0,0,.55) 62%,#000 69%,transparent 70.5%);mask-image:radial-gradient(ellipse 50% 100% at 50% 100%,rgba(0,0,0,.18) 40%,rgba(0,0,0,.55) 62%,#000 69%,transparent 70.5%);opacity:.6}
+.vid::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(transparent,var(--bg))}
+.strip{text-align:center;font-size:14px;color:var(--mid);margin-top:-10px}
+.strip b{color:var(--ink);font-weight:500}
+.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:28px}
+.cells>div{padding:34px 16px;text-align:center;border-left:1px solid var(--line);font-size:14px;color:#cfcfcf;display:flex;align-items:center;justify-content:center;gap:9px}
+.cells>div:first-child{border-left:0}
+.cells svg{width:16px;height:16px;flex:none}
+.sec{padding-top:clamp(70px,10vw,120px)}
+.sec .lead{margin-top:16px}
+/* lab cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:34px 22px;margin-top:44px}
+.card{text-decoration:none;display:block}
+.pan{height:190px;border-radius:4px;background:radial-gradient(ellipse 80% 55% at 50% 115%,rgba(255,255,255,.17),transparent 70%),#111;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:background .3s}
+.card:hover .pan{background:radial-gradient(ellipse 80% 60% at 50% 110%,rgba(255,255,255,.26),transparent 72%),#131313}
+.pan svg{width:104px;height:104px;stroke:#e8e8e8;stroke-width:1.1;fill:none;transition:transform .4s}
+.card:hover .pan svg{transform:scale(1.06)}
+.pan .no{position:absolute;left:12px;top:10px;font-size:12px;color:var(--dim)}
+.card h3{margin-top:16px;font-size:16px}
+.card p{font-size:14px;color:var(--mid);margin-top:6px;line-height:1.5}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:44px;border-top:1px solid var(--line)}
+.flow div{padding:20px 14px 0 0;font-size:14px;color:var(--mid)}
+.flow b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
+footer{margin-top:120px;border-top:1px solid var(--line);padding:30px 0 40px;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
+/* lab page */
+.lhead{padding-top:48px;padding-bottom:26px}
+.back{display:inline-block;padding:8px 0;font-size:14px;color:var(--mid);text-decoration:none}.back:hover{color:#fff}
+.lhead h1{margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-size:13px;border:1px solid var(--line2);border-radius:20px;padding:4px 11px;color:#cfcfcf}
+.snav{position:sticky;top:60px;z-index:10;background:rgba(13,13,13,.9);backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.snav .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.snav a{flex:none;text-decoration:none;font-size:14px;color:var(--mid);padding:12px 10px}
+.snav a:hover,.snav a.on{color:#fff}
+.part{padding-top:64px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px}
+.part>.lbl h2{font-size:24px}
+.part>.lbl p{color:var(--dim);font-size:14px;margin-top:6px}
+.body{max-width:70ch}
+.body p+p,.body p+ul,.body ul+p,.body .fm+p,.body p+.fm,.body .box+p,.body p+.box,.body .fm+.fm,.body ul+.fm,.body .fm+ul{margin-top:14px}
+.body ul,.body ol{padding-left:20px;margin:10px 0 0}.body li{margin:5px 0}
+.body strong{font-weight:500;color:#fff}
+.fm{font-family:"JetBrains Mono",monospace;font-size:15px;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:14px 16px;overflow-x:auto;white-space:nowrap;color:#f5f5f5}
+.fm sub,.fm sup{font-size:.72em}
+code{font-family:"JetBrains Mono",monospace;font-size:.9em;background:#1a1a1a;padding:1px 5px;border-radius:4px}
+.box{border:1px solid var(--line2);border-radius:6px;padding:16px 18px;background:linear-gradient(180deg,#151515,#111)}
+.box .t{font-size:13px;color:var(--mid);margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--mid);font-weight:500}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+/* demo */
+.demo{border:1px solid var(--line);border-radius:8px;background:#0f0f0f;overflow:hidden}
+.ctl{display:flex;flex-wrap:wrap;gap:14px 22px;padding:16px 18px;border-bottom:1px solid var(--line);align-items:flex-end}
+.ctl label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mid)}
+.ctl label span b{color:#fff;font-weight:500;font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:150px;accent-color:#e6e6e6;height:24px}
+.ctl select{width:auto!important;min-width:120px}
+.ctl input[type=number],.ctl select{height:36px;background:#161616;border:1px solid var(--line2);border-radius:7px;color:#fff;font:15px "Inter Tight",system-ui,sans-serif;padding:0 10px;width:120px}
+.ctl .btns{display:flex;gap:8px;flex-wrap:wrap}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.figs.one{grid-template-columns:minmax(0,1fr)}
+.fig{position:relative;height:300px;border-left:1px solid var(--line)}
+.fig:first-child{border-left:0}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.fig .cap{position:absolute;left:12px;top:9px;font-size:12px;color:var(--dim);z-index:1;pointer-events:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));border-top:1px solid var(--line)}
+.stats div{padding:12px 16px;border-left:1px solid var(--line);font-size:13px;color:var(--mid)}
+.stats div:first-child{border-left:0}
+.stats b{display:block;font-size:20px;font-weight:500;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:2px}
+.ok{color:var(--ok)!important}.bad{color:var(--bad)!important}
+.hint{font-size:13px;color:var(--dim);padding:10px 18px;border-top:1px solid var(--line)}
+/* code */
+.steps{counter-reset:s;list-style:none;padding:0!important}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;border:1px solid var(--line2);border-radius:50%;font-size:12px;display:flex;align-items:center;justify-content:center;color:#ddd}
+.code{margin-top:18px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#0f0f0f}
+.code .hd{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mid)}
+.code .hd .sp{flex:1}
+.code pre{margin:0;padding:16px;overflow:auto;max-height:540px;font:13.5px/1.6 "JetBrains Mono",monospace;color:#e6e6e6}
+.code pre .c{color:#929292}.code pre .s{color:#b9d9c7}.code pre .k{color:#fff;font-weight:500}.code pre .d{color:#e6c79c}
+.out pre{color:#b9b9b9;max-height:320px}
+/* notebook */
+.nb{background-color:#f6f4ec;color:#1d2c4f;border-radius:6px;padding:26px 26px 22px 54px;background-image:linear-gradient(#d7dfec 1px,transparent 1px),linear-gradient(90deg,#d7dfec 1px,transparent 1px);background-size:20px 20px;position:relative;font-size:15.5px}
+.nb::before{content:"";position:absolute;left:38px;top:0;bottom:0;width:1.5px;background:#e8a3a3}
+.nb ol{margin:0;padding-left:20px}.nb li{margin:10px 0}
+.nb .fm{background:rgba(255,255,255,.7);border-color:#c9d3e6;color:#14244a;font-size:14px;margin-top:6px;white-space:normal}
+.nb table{background:rgba(255,255,255,.75);margin-top:8px;font-size:13.5px}
+.nb th,.nb td{border:1px solid #c2cde2;color:#14244a;padding:5px 8px}
+/* questions */
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:16px 30px 16px 0;list-style:none;position:relative;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:13px;font-size:20px;color:var(--mid);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details>div{padding:0 0 18px;color:#c4c4c4}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:80px}
+.pn a{border:1px solid var(--line);border-radius:8px;padding:18px 20px;text-decoration:none;color:var(--mid);font-size:13px}
+.pn a:hover{border-color:var(--line2);background:#111}
+.pn a b{display:block;color:#fff;font-size:16px;font-weight:500;margin-top:4px}
+.pn a.nx{text-align:right}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#eee;color:#111;padding:8px 14px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:#fff;color:#111;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:14px}
+.skip:focus{top:10px}
+.lang{display:flex;border:1px solid var(--line2);border-radius:9px;padding:2px;background:#121212}
+.lang button{height:30px;min-width:40px;border:0;border-radius:7px;background:none;color:var(--mid);font:500 13px "Inter Tight",system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.lang button.on{background:#262626;color:#fff}
+.lang button:hover{color:#fff}
+.lang button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.nbh{margin:0 0 8px;font:600 17px "Inter Tight",system-ui,sans-serif;color:#14244a;letter-spacing:-.01em}
+.hintp{margin-top:12px;font-size:14px;color:var(--mid)}
+/* motion */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.w>span{display:inline-block;transform:translateY(108%);transition:transform 1s cubic-bezier(.16,.84,.2,1) var(--d,0s)}
+.sw.in .w>span{transform:none}
+.sw{transform:translateY(calc(var(--up,0) * -26px));opacity:calc(1 - var(--up,0) * .55)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease var(--d,0s),transform 1s cubic-bezier(.16,.84,.2,1) var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.card .pan svg *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.6,.1,.2,1) calc(var(--d,0s) + .25s)}
+.card.in .pan svg *{stroke-dashoffset:0}
+#hero h1,#hero .lead,#hero .cta{translate:0 calc(var(--y,0) * -0.35px)}
+#hero h1{opacity:calc(1 - var(--y,0) / 520)}
+#hero .lead,#hero .cta{opacity:calc(1 - var(--y,0) / 380)}
+#hero .rv:not(.in){opacity:0}
+.vid{translate:0 calc(var(--y,0) * 0.12px)}
+.pg>*{animation:pg .6s ease both}
+@keyframes pg{from{opacity:0}}
+.snav a{position:relative}
+.snav a::after{content:"";position:absolute;left:10px;right:10px;bottom:6px;height:1px;background:#fff;transform:scaleX(0);transition:transform .35s ease}
+.snav a.on::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){.w>span,.rv,.sw{transform:none!important;opacity:1!important;transition:none!important}.card .pan svg *{stroke-dashoffset:0}.pg>*{animation:none}#hero h1,#hero .lead,#hero .cta,.vid{translate:none;opacity:1}}
+@media(max-width:860px){.part{grid-template-columns:minmax(0,1fr);gap:16px}.flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}.nav{display:none}.bar .sp{flex:1}}
+@media(max-width:640px){.vid{aspect-ratio:4/3;margin-top:6px}.cells{grid-template-columns:repeat(2,minmax(0,1fr))}.cells>div:nth-child(3){border-left:0}.cells>div:nth-child(n+3){border-top:1px solid var(--line)}.figs{grid-template-columns:minmax(0,1fr)}.fig{border-left:0;border-top:1px solid var(--line)}.fig:first-child{border-top:0}.fig{height:260px}.pn{grid-template-columns:minmax(0,1fr)}.nb{padding:20px 16px 18px 40px}.nb::before{left:28px}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.vid{margin-top:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Мазмұнға өту</a>
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="logo" href="#home" aria-label="kezdeisoq — басты бет">kezdeisoq<sup>®</sup></a>
+    <nav class="nav" id="nav" aria-label="Негізгі"></nav>
+    <span class="sp"></span>
+    <div class="lang" role="group" aria-label="Тіл / Язык"><button type="button" data-l="kz">KZ</button><button type="button" data-l="ru">RU</button></div>
+    <a class="btn lt" href="#lab-1" id="hbtn">Бастау</a>
+  </div>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer><div class="wrap"><span id="f1"></span><span id="f2"></span></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!--PYCODE-->
+
+<script>
+{
+let LANG=(()=>{try{const v=localStorage.getItem('lang');return v==='ru'?'ru':'kz'}catch(e){return 'kz'}})();
+const tr=(k,r)=>LANG==='ru'?r:k;
+const SH = {
+  circle:'<circle cx="60" cy="60" r="44"/>',
+  square:'<rect x="22" y="22" width="76" height="76"/>',
+  tri:'<path d="M60 14 L104 96 L16 96 Z"/>',
+  hex:'<path d="M60 12 L101 36 L101 84 L60 108 L19 84 L19 36 Z"/>',
+  bell:'<path d="M8 96 C38 96 42 20 60 20 C78 20 82 96 112 96"/><path d="M8 100 H112" opacity=".4"/>',
+  wave:'<path d="M10 90 C30 90 30 30 50 30 S70 90 90 70 S100 40 112 40"/><path d="M10 100 H112" opacity=".4"/>',
+  target:'<circle cx="60" cy="60" r="46"/><circle cx="60" cy="60" r="28"/><circle cx="60" cy="60" r="10"/>',
+  walk:'<path d="M10 60 L22 48 L34 60 L46 72 L58 60 L70 48 L82 36 L94 48 L110 36"/><circle cx="10" cy="60" r="3"/><circle cx="110" cy="36" r="3"/>',
+  queue:'<rect x="70" y="40" width="40" height="40"/><circle cx="16" cy="60" r="6"/><circle cx="34" cy="60" r="6"/><circle cx="52" cy="60" r="6"/>',
+  graph:'<circle cx="18" cy="60" r="10"/><path d="M60 42 L78 60 L60 78 L42 60 Z"/><rect x="84" y="22" width="26" height="22"/><rect x="84" y="76" width="26" height="22"/><path d="M28 60 H42 M78 60 L84 33 M78 60 L84 87"/>'
+};
+const ic = s => '<svg viewBox="0 0 120 120" aria-hidden="true">'+SH[s].replace(/<(circle|rect|path) /g,'<$1 pathLength="1" ')+'</svg>';
+const F = s => '<div class="fm">'+s+'</div>';
+const BOX = (t,s) => '<div class="box"><div class="t">'+t+'</div>'+s+'</div>';
+
+const LABS = [
+{n:1, shape:'circle', title:'Жалған кездейсоқ сандардың базалық генераторлары', sub:'Компьютер кездейсоқтықты қалай «жасайды».',
+ short:'Лемер генераторы, гистограмма, мат. күтім мен дисперсия.', chips:['1-нұсқа: мультипликативті','Y₀ = 4003, M = 4096','N = 256, K = 16','Оқулық: 2–3 тарау'],
+ aim:'<p>[0; 1) аралығында тең ықтималды таралған жалған кездейсоқ сандарды шығаратын бағдарлама жазу. Сандардан жиілік гистограммасын және статистикалық таралу функциясын құру, математикалық күтімді, дисперсияны, 2-ші және 3-ші моменттерді есептеп, теориямен салыстыру.</p>',
+ theory: '<p>Компьютер шын кездейсоқ сан жасай алмайды: ол <strong>формула</strong> бойынша есептейді. Сондықтан сандар тек кездейсоқ болып <em>көрінеді</em>, оларды <strong>жалған кездейсоқ</strong> сандар деп атайды.</p>'
+ +'<p><strong>Лемер әдісі (мультипликативті генератор)</strong> — алдыңғы санды a-ға көбейтеміз де, m-ге бөлгендегі қалдығын аламыз:</p>'
+ +F('y<sub>n+1</sub> = a · y<sub>n</sub> mod m,&nbsp;&nbsp;&nbsp; x<sub>n+1</sub> = y<sub>n+1</sub> / m')
+ +'<p><code>mod</code> — бөлгендегі қалдық. Мысалы, 17 mod 5 = 2. Қалдық әрқашан 0-ден m−1-ге дейін, сондықтан x әрқашан [0; 1) ішінде.</p>'
+ +BOX('Қарапайым тілмен','Сағатты елестет: 10 сағаттан кейін 5 сағат өтсе, сағат 15 емес, 3-ті көрсетеді. Бұл «mod 12». Генератор да санды «циферблатта» айналдырады, сондықтан келесі сан алдын ала болжауға қиын болып көрінеді.')
+ +'<p><strong>Период</strong> — сандар қайталана бастағанға дейінгі тізбектің ұзындығы. m = 2<sup>l</sup> болса, a mod 8 = 3 немесе 5 және y<sub>0</sub> тақ сан болғанда, ең үлкен период T = m/4. Бізде m = 4096, сондықтан T = 1024 — бұл N = 256 саннан көп, яғни қайталау болмайды.</p>'
+ +'<p><strong>Тең ықтималды таралудың теориялық мәндері</strong> (осылармен салыстырамыз):</p>'
+ +F('M = 1/2 = 0.5&nbsp;&nbsp;&nbsp; D = 1/12 ≈ 0.0833&nbsp;&nbsp;&nbsp; m<sub>2</sub> = 1/3 ≈ 0.333&nbsp;&nbsp;&nbsp; m<sub>3</sub> = 1/4 = 0.25')
+ +'<p><strong>Гистограмма</strong>: [0; 1) аралығын K = 16 тең бөлікке бөлеміз де, әр бөлікке қанша сан түскенін санаймыз. Жақсы генераторда әр бөліктің жиілігі p* ≈ 1/K = 0.0625. <strong>Статистикалық таралу функциясы</strong> F*(x) — x-тен кіші сандардың үлесі; ол F(x) = x түзуіне жақын болуы керек.</p>',
+ variant:'Кестеде a берілмеген. Оқулықтағы мысал бойынша <code>a = 5</code> аламыз (5 mod 8 = 5, шарт орындалады).',
+ demo:'lcg', demoHint:'a = 4 немесе жұп y₀ қойып көр: период кенет қысқарады, нүктелер бірнеше сызыққа жиналады. Бұл — жаман генератор.',
+ code:['Нұсқа параметрлерін жазамыз: Y0, M, A, N, K.','<code>lehmer()</code> функциясы формула бойынша N сан шығарады.','numpy арқылы M*, D*, m₂, m₃ есептейміз.','<code>np.histogram</code> жиілік кестесін береді, оны дәптерге көшіреміз.','Гистограмма мен F*(x) графиктерін саламыз.'],
+ nb:['Тақырыпты, мақсатты және нұсқа деректерін жаз (Y₀ = 4003, M = 4096, a = 5, N = 256, K = 16).',
+  'Генератор формуласын жаз және алғашқы 3 санды қолмен есептеп көрсет:'+F('y₁ = 5·4003 mod 4096 = 20015 − 4·4096 = 3631 → x₁ = 0.8865<br>y₂ = 5·3631 mod 4096 = 18155 − 4·4096 = 1771 → x₂ = 0.4324<br>y₃ = 5·1771 mod 4096 = 8855 − 2·4096 = 663 → x₃ = 0.1619'),
+  'Жиілік кестесін сыз (16 жол): <table><tr><th>Аралық</th><th>nᵢ</th><th>p*ᵢ = nᵢ/N</th></tr><tr><td>[0; 0.0625)</td><td>…</td><td>…</td></tr><tr><td>…</td><td>…</td><td>…</td></tr></table>',
+  'Бағалар кестесі: M*, D*, m₂*, m₃* және олардың теориялық мәндері (0.5; 0.0833; 0.333; 0.25).',
+  'Гистограмма мен F*(x) графигін сал (немесе басып шығарып жапсыр).',
+  'Қорытынды: бағалар теорияға жақын ба, гистограмма «тегіс» пе, генератор жарамды ма.'],
+ qa:[['Неге сандар «жалған» кездейсоқ деп аталады?','Өйткені оларды детерминделген формула шығарады. Бастапқы y₀ бірдей болса, тізбек әрқашан бірдей шығады. Тек сыртынан кездейсоқ болып көрінеді.'],
+  ['mod операциясы не істейді?','Бөлгендегі қалдықты береді. Ол санды 0…m−1 аралығында ұстайды, сондықтан x = y/m әрқашан [0; 1) ішінде болады.'],
+  ['Генератор периоды деген не? Сенің генераторыңның периоды қанша?','Сандар қайталана бастағанға дейінгі ұзындық. m = 2¹² = 4096, a = 5, y₀ тақ, сондықтан T = m/4 = 1024.'],
+  ['Неге y₀ тақ болуы керек?','Жұп y₀ кезінде көбейтінді 2-нің дәрежесіне бөлінеді, қалдықтар азаяды да, период қысқарады.'],
+  ['Тең ықтималды таралу үшін M мен D неге тең?','M = (a+b)/2 = 0.5, D = (b−a)²/12 = 1/12 ≈ 0.0833.'],
+  ['Гистограмма не көрсетеді?','Әр аралыққа түскен сандардың үлесін. Тең ықтималды таралуда барлық бағандар шамамен бірдей биіктікте, 1/K маңында болуы керек.']]},
+
+{n:2, shape:'square', title:'Генератор сапасын тексеру', sub:'Сандар шынымен «тең» таралған ба.',
+ short:'Пирсон χ², Колмогоров және жанама белгі критерийлері.', chips:['1-нұсқа: жанама белгі','1-зертхана сандары','β = 0.95','Оқулық: 3.4–3.7'],
+ aim:'<p>1-зертханада алынған сандардың сапасын Пирсон χ² және Колмогоров критерийлерімен, сонымен қатар нұсқа бойынша <strong>жанама белгі</strong> критерийімен тексеру.</p>',
+ theory:'<p>Генератор «жақсы» болуы үшін сандары [0; 1) бойынша тең таралуы керек. Мұны көзбен емес, <strong>критерийлер</strong> арқылы тексереміз. Әр критерий бір сұраққа жауап береді: айырмашылық кездейсоқ па, әлде генератор нашар ма?</p>'
+ +'<p><strong>1. Пирсон χ² критерийі.</strong> Әр аралыққа түскен сан nᵢ мен күтілетін сан N·pᵢ = N/K арасындағы айырманы қосамыз:</p>'
+ +F('χ² = Σ (nᵢ − N·pᵢ)² / (N·pᵢ)')
+ +'<p>Егер χ² &lt; χ²<sub>кр</sub> (кестеден, β = 0.95, бостандық дәрежесі K−1 = 15 үшін 25.0) — генератор жарамды.</p>'
+ +'<p><strong>2. Колмогоров критерийі.</strong> F*(x) пен F(x) = x арасындағы ең үлкен алшақтықты табамыз:</p>'
+ +F('D = max |F*(x) − F(x)|,&nbsp;&nbsp;&nbsp; λ = D·√N,&nbsp;&nbsp;&nbsp; λ &lt; 1.36 → жарамды')
+ +'<p><strong>3. Жанама белгі (1-нұсқа).</strong> Сандарды жұпқа бөлеміз: (x₁, x₂), (x₃, x₄)… Әр жұп — бірлік квадраттағы нүкте. Нүкте радиусы 1 ширек шеңбер ішіне түсу ықтималдығы аудандардың қатынасына тең:</p>'
+ +F('p = S<sub>ширек шеңбер</sub> / S<sub>квадрат</sub> = π/4 ≈ 0.7854')
+ +'<p>Шеңбер ішіне түскен нүктелер санын N<sub>C</sub> деп белгілейміз (x² + y² &lt; 1). Генератор жақсы болса, 2N<sub>C</sub>/N шамасы мына аралықта жатуы керек:</p>'
+ +F('π/4 − t·√(π(4−π)/(8N)) ≤ 2N<sub>C</sub>/N ≤ π/4 + t·√(π(4−π)/(8N)),&nbsp;&nbsp; t = 1.96')
+ +BOX('Қарапайым тілмен','Квадрат нысанаға дартс лақтыратыныңды елестет. Егер лақтыру шынымен кездейсоқ болса, ширек шеңберге түскендер шамамен π/4 үлесті құрайды. Үлес тым көп немесе тым аз болса, «қолың» бір жаққа тартады — генератор нашар.'),
+ variant:'Басқа нұсқаларда серия, покер-тест немесе коллекционер критерийі болады (оқулық 3.6–3.8). Пирсон мен Колмогоров барлық нұсқаға ортақ.',
+ demo:'darts', demoHint:'Көздеу «Лемер» болғанда тек 256 сан, яғни 128 нүкте бар (1-зертхана). Math.random көп нүкте береді, π бағасы 3.1416-ға жақындайды.',
+ code:['1-зертханадағы генераторды қайта қолданамыз.','Пирсон: жиілікті санап, χ² есептейміз, <code>stats.chi2.ppf</code> критикалық мәнді береді.','Колмогоров: сұрыпталған сандар бойынша D мен λ табамыз.','Жанама белгі: сандарды жұпқа бөліп, x² + y² &lt; 1 болатындарды санаймыз.','Әр критерий бойынша «қабылданады / қабылданбайды» деп шығарамыз.'],
+ nb:['Тақырып, мақсат, нұсқа (жанама белгі, β = 0.95).',
+  'Пирсон есебі кестесі:<table><tr><th>Аралық</th><th>nᵢ</th><th>N·pᵢ</th><th>(nᵢ−Npᵢ)²/Npᵢ</th></tr><tr><td>[0; 0.0625)</td><td>…</td><td>16</td><td>…</td></tr></table>Соңында χ²-ты қосындылап, χ²кр = 25.0-пен салыстыр.',
+  'Колмогоров: D, λ = D·√N, λкр = 1.36 жаз.',
+  'Жанама белгі: N<sub>C</sub>, 2N<sub>C</sub>/N, шекараларды есепте:'+F('δ = 1.96·√(π(4−π)/(8·256)) ≈ 0.0711 → [0.7143; 0.8565]'),
+  'Ширек шеңбер мен нүктелердің суретін сал.',
+  'Қорытынды: үш критерий бойынша генератор жарамды ма.'],
+ qa:[['Пирсон критерийі нені тексереді?','Тәжірибелік жиіліктер теориялық жиіліктерден кездейсоқ ғана ауытқитынын. χ² кіші болса — сәйкестік жақсы.'],
+  ['Бостандық дәрежесі неге K − 1?','K аралық бар, бірақ жиіліктер қосындысы N-ге тең деген бір шектеу бар, сондықтан бір дәреже «жоғалады».'],
+  ['Колмогоров критерийінде не салыстырылады?','Статистикалық F*(x) және теориялық F(x) таралу функцияларының арасындағы ең үлкен айырма.'],
+  ['Жанама белгі неге π/4-ке негізделген?','Ширек шеңбер ауданы π/4, квадрат ауданы 1. Нүктелер тең таралса, ішке түсу ықтималдығы осы аудандар қатынасына тең.'],
+  ['β = 0.95 нені білдіреді?','95% сенімділік: дұрыс генераторды қате жоққа шығару мүмкіндігі тек 5%.']]},
+
+{n:3, shape:'tri', title:'Берілген таралу заңы бар кездейсоқ шама', sub:'Тең сандардан кез келген пішінге.',
+ short:'Іріктеу (Нейман) әдісі және кері функция әдісі.', chips:['1-нұсқа: іріктеу әдісі','x ∈ [0; 2]','N ≥ 1000, K = 15','Оқулық: 4.1, 4.4'],
+ aim:'<p>Берілген F(x) таралу функциясы бар кездейсоқ шаманы түрлендіру бағдарламасын құру. Гистограмма мен F*(x) салу, M және D бағалау, сәйкестікті Пирсон немесе Колмогоров арқылы тексеру. N ≥ 1000, K = 15 немесе 25.</p>',
+ theory:'<p>1-нұсқадағы таралу функциясы:</p>'
+ +F('F(x) = 0.4(x−1)³ + 0.4,&nbsp;&nbsp; x ∈ [0; 0.5)<br>F(x) = 0.3x + 0.2,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; x ∈ [0.5; 1.5)<br>F(x) = 0.4(x−1)³ + 0.6,&nbsp;&nbsp; x ∈ [1.5; 2]').replace('<div class="fm">','<div class="fm" style="white-space:normal">')
+ +'<p><strong>1-қадам — тығыздықты табу.</strong> Тығыздық f(x) — F(x)-тің туындысы:</p>'
+ +F('f(x) = 1.2(x−1)² шеттерде,&nbsp;&nbsp; f(x) = 0.3 ортада,&nbsp;&nbsp; f<sub>max</sub> = f(0) = f(2) = 1.2').replace('<div class="fm">','<div class="fm" style="white-space:normal">')
+ +'<p><strong>2-қадам — іріктеу (Нейман) әдісі.</strong> f(x) графигін [0; 2] × [0; 1.2] тіктөртбұрышына орналастырамыз. Екі кездейсоқ сан r₁, r₂ аламыз:</p>'
+ +F('x = a + (b−a)·r₁,&nbsp;&nbsp; y = f<sub>max</sub>·r₂,&nbsp;&nbsp; егер y ≤ f(x) болса — x-ті аламыз, әйтпесе тастаймыз')
+ +'<p>Тиімділік (қабылданған нүктелер үлесі) = 1 / ((b−a)·f<sub>max</sub>) = 1/2.4 ≈ 0.42.</p>'
+ +BOX('Қарапайым тілмен','Тіктөртбұрышқа құм шашамыз. Қисықтың астына түскен түйіршіктерді ғана жинаймыз. Қисық биік жерде түйіршік көп, аласа жерде аз — сөйтіп сандар керекті пішінмен таралады.')
+ +'<p><strong>Кері функция әдісі</strong> (жұп нұсқалар үшін): r = F(x) теңдеуін x бойынша шешеміз, x = F⁻¹(r). Әр бөлікке бөлек формула шығады.</p>'
+ +'<p><strong>Теориялық мәндер</strong>: f(x) x = 1 нүктесіне қатысты симметриялы, сондықтан M = 1. Дисперсия D = ∫(x−1)²f(x)dx = 0.465 + 0.025 = 0.49.</p>',
+ variant:'Нұсқаң кері функция әдісі болса, демодағы «Кері функция» режимін қара және кодта сол бөлікті F⁻¹(r) формуласымен ауыстыр.',
+ demo:'reject', demoHint:'Ақ нүктелер — қабылданған, сұр — тасталған. Нүкте көбейген сайын гистограмма қызыл f(x) қисығына жабысады.',
+ code:['F(x) және f(x) функцияларын <code>np.where</code> арқылы бөліктеп жазамыз.','Іріктеу циклі: r₁, r₂ → (x, y), y ≤ f(x) болса аламыз.','Тәжірибе санын және тиімділікті шығарамыз.','M*, D* және теорияны салыстырамыз.','Пирсон мен Колмогоров, содан кейін графиктер.'],
+ nb:['Тақырып, мақсат, F(x) формуласы.',
+  'f(x) туындысын қолмен тап: (0.4(x−1)³)′ = 1.2(x−1)², (0.3x + 0.2)′ = 0.3. F(x) аралық шекараларында үзіліссіз екенін тексер: F(0.5) = 0.35, F(1.5) = 0.65.',
+  'Іріктеу әдісінің алгоритмін жаз (r₁, r₂, x, y, шарт) және суретін сал: тіктөртбұрыш, f(x) қисығы.',
+  'Теориялық M = 1 және D = 0.49 есебін жаз.',
+  'Нәтижелер: тәжірибе саны, тиімділік, M*, D*, χ², λ.',
+  'Гистограмма + f(x), F*(x) + F(x) графиктері, қорытынды.'],
+ qa:[['Таралу функциясы мен тығыздықтың байланысы қандай?','Тығыздық — таралу функциясының туындысы: f(x) = F′(x). Керісінше F(x) = ∫f(t)dt.'],
+  ['Іріктеу әдісінің мәні неде?','Тіктөртбұрышқа кездейсоқ нүкте лақтырып, f(x) қисығының астына түскендерінің x-ін ғана алу.'],
+  ['Неге кейбір нүктелер тасталады?','Олар қисықтың үстіне түседі. Тастау арқылы x мәндері f(x) биіктігіне пропорционал жиілікпен қалады.'],
+  ['Кері функция әдісі қашан ыңғайлы?','F(x) формуласын x бойынша оңай шешуге болғанда. Онда әр r бір x береді, ешнәрсе тасталмайды.'],
+  ['Неге M = 1?','f(x) графигі x = 1 түзуіне қатысты симметриялы.']]},
+
+{n:4, shape:'bell', title:'Қалыпты таралу заңы бар кездейсоқ шама', sub:'Неге көп нәрсе «қоңырау» пішінді.',
+ short:'Орталық шекті теорема, жуықтау әдісі, Бокс–Мюллер.', chips:['1-нұсқа: N(3; 1)','Жуықтау әдісі + ОШТ','N ≥ 1000','Оқулық: 4.5'],
+ aim:'<p>Қалыпты таралған N(m; σ²) кездейсоқ шаманы екі әдіспен алу: орталық шекті теорема (ОШТ) негізінде және нұсқадағы әдіспен. Гистограмма, F*(x), M мен D бағалау, Пирсон немесе Колмогоров арқылы тексеру.</p>',
+ theory:'<p>N(m; σ²) деген жазу: орташа мәні m, дисперсиясы σ². 1-нұсқада m = 3, σ² = 1. Алдымен стандарт z ~ N(0; 1) аламыз да, кейін түрлендіреміз:</p>'
+ +F('X = m + σ·z')
+ +'<p><strong>1-әдіс. Орталық шекті теорема.</strong> Көп тәуелсіз кездейсоқ шаманың қосындысы қалыпты таралуға жақындайды. Әр r ∈ [0; 1) үшін M = 1/2, D = 1/12. 12 санды қоссақ, M = 6, D = 1 болады:</p>'
+ +F('z = r₁ + r₂ + … + r₁₂ − 6')
+ +BOX('Қарапайым тілмен','Бір сүйекті лақтырсаң, кез келген сан бірдей шығады. Ал 12 сүйектің қосындысын алсаң, ортаңғы мәндер жиі, шеткі мәндер сирек шығады — «қоңырау» пайда болады. Демода n-ді 1-ден 12-ге дейін жылжытып көр.')
+ +'<p><strong>2-әдіс. Жуықтау әдісі (1-нұсқа).</strong> Қалыпты функцияны оңай кері айналдырылатын функциямен жуықтаймыз:</p>'
+ +F('z = (1/k)·ln((1+r)/(1−r)),&nbsp;&nbsp; k = √(8/π) ≈ 1.596,&nbsp;&nbsp; таңбасы ± тең ықтималдықпен')
+ +'<p>Бұл әдіс <strong>дөрекі</strong>: құйрықтары қалыпты заңнан қалыңдау, D* ≈ 1.2–1.3 шығады. Сондықтан χ² гипотезаны қабылдамауы мүмкін — мұны қорытындыда түсіндір, бұл қате емес, әдістің ерекшелігі.</p>'
+ +'<p><strong>Басқа нұсқалар үшін.</strong> Бокс–Мюллер: z = √(−2 ln r₁)·cos(2πr₂). Марсалья–Брей: v₁ = 2r₁−1, v₂ = 2r₂−1, s = v₁² + v₂² &lt; 1 болса, z = v₁·√(−2 ln s / s).</p>',
+ variant:'1-нұсқа: N(3; 1), жуықтау әдісі. Басқа нұсқада m, σ² мен әдісті ауыстыр.',
+ demo:'normal', demoHint:'ОШТ режимінде n = 1 — тең таралу, n = 2 — үшбұрыш, n = 12 — қоңырау. Жуықтау әдісі қисықтан сәл кеңірек шығады.',
+ code:['m, σ², N, K параметрлері.','<code>clt_normal</code>: 12 санның қосындысы − 6.','<code>approx_normal</code>: ln((1+r)/(1−r))/k және кездейсоқ таңба.','Әр әдіс бойынша M*, D*, χ², λ.','Гистограмма + қалыпты тығыздық, F*(x) + F(x).'],
+ nb:['Тақырып, мақсат, N(3; 1) деректері.',
+  'ОШТ формуласын жаз және неге 12 сан, неге −6 екенін түсіндір: M(Σr) = 12·½ = 6, D(Σr) = 12·1/12 = 1.',
+  'Жуықтау әдісінің формуласы, k = √(8/π) мәнін есепте.',
+  'Екі әдіс бойынша нәтиже кестесі: <table><tr><th>Әдіс</th><th>M*</th><th>D*</th><th>χ²</th><th>λ</th></tr><tr><td>ОШТ</td><td>…</td><td>…</td><td>…</td><td>…</td></tr><tr><td>Жуықтау</td><td>…</td><td>…</td><td>…</td><td>…</td></tr></table>',
+  'Гистограммалар мен F*(x) графиктері.',
+  'Қорытынды: қай әдіс дәлірек және неге.'],
+ qa:[['Орталық шекті теорема не айтады?','Көп тәуелсіз кездейсоқ шаманың қосындысы олардың өз таралуына қарамастан қалыпты заңға жақындайды.'],
+  ['Неге 12 сан қосып, 6-ны аламыз?','12 санның қосындысының M = 6, D = 1. 6-ны алсақ, M = 0, D = 1 болып, стандарт N(0; 1) шығады.'],
+  ['N(0; 1)-ден N(3; 1)-ге қалай өтеміз?','X = m + σ·z = 3 + 1·z.'],
+  ['Жуықтау әдісі неге дәлдігі төмен?','Ол қалыпты функцияны логистикалық функциямен алмастырады. Олардың құйрықтары әртүрлі, сондықтан дисперсия үлкейеді.'],
+  ['Бокс–Мюллер әдісінің артықшылығы?','Дәл формула: екі r-дан бірден екі тәуелсіз N(0; 1) сан алынады.']]},
+
+{n:5, shape:'wave', title:'Жиі қолданылатын таралу заңдары', sub:'Бета, гамма, лог-қалыпты, Вейбулл.',
+ short:'Төрт таралуды модельдеу және тексеру.', chips:['Барлық нұсқаға ортақ','4 таралу','N ≥ 1000, K = 15','Оқулық: 4.6'],
+ aim:'<p>Бета, гамма, логарифмдік-қалыпты және Вейбулл таралуына бағынатын кездейсоқ шамаларды түрлендіру бағдарламаларын құру. Әрқайсысы үшін гистограмма, F*(x), M мен D, Пирсон немесе Колмогоров тексеруі.</p>',
+ theory:'<p>Бұл зертханада нұсқа жоқ: төрт таралудың бәрін жасаймыз. Параметрлерін өзіміз таңдаймыз (төмендегі мәндерді алуға болады).</p>'
+ +'<p><strong>Гамма-таралу</strong> Γ(α, λ) — α оқиғаны күту уақыты. α бүтін болса, α экспоненциалды шаманың қосындысы:</p>'
+ +F('X = −(1/λ)·ln(r₁·r₂·…·r<sub>α</sub>),&nbsp;&nbsp; M = α/λ,&nbsp; D = α/λ²')
+ +'<p><strong>Бета-таралу</strong> B(a, b) — [0; 1] ішіндегі үлес, мысалы жұмыстың орындалған бөлігі. Екі гамма шамадан аламыз:</p>'
+ +F('X = G₁ / (G₁ + G₂),&nbsp; G₁ ~ Γ(a), G₂ ~ Γ(b),&nbsp;&nbsp; M = a/(a+b)')
+ +'<p><strong>Логарифмдік-қалыпты</strong> — логарифмі қалыпты таралған шама (табыс, бөлшек өлшемі):</p>'
+ +F('X = exp(μ + σ·z),&nbsp; z ~ N(0; 1),&nbsp;&nbsp; M = exp(μ + σ²/2)')
+ +'<p><strong>Вейбулл таралуы</strong> — құрылғының істен шығуға дейінгі уақыты. Кері функция әдісімен:</p>'
+ +F('F(x) = 1 − exp(−(x/b)<sup>a</sup>) → X = b·(−ln r)<sup>1/a</sup>')
+ +BOX('Қарапайым тілмен','Барлығы бір идеяға сүйенеді: 1-зертханадағы тең r сандарын формула арқылы «майыстырамыз». Формула әр таралуға өз пішінін береді: бета — 0 мен 1 арасындағы төмпешік, гамма мен лог-қалыпты — оңға қарай созылған құйрық, Вейбулл — a-ға қарай пішінін өзгертеді.'),
+ variant:'Кодтағы параметрлер: Бета(2; 3), Гамма(α = 3, λ = 1), Лог-қалыпты(0; 0.5), Вейбулл(a = 2, b = 1). Оқытушы басқа мән берсе, сол мәндерді қой.',
+ demo:'dist', demoHint:'Параметрлерді жылжытып көр: Вейбулл a = 1 болғанда экспоненциалды таралуға айналады, a ≈ 3.5 болғанда қалыпты таралуға ұқсайды.',
+ code:['<code>gamma_gen</code>: α кездейсоқ санның көбейтіндісінің логарифмі.','<code>beta_gen</code>: екі гамма шаманың қатынасы.','<code>lognorm_gen</code>: ОШТ арқылы z, содан кейін exp.','<code>weibull_gen</code>: кері функция формуласы.','Әр таралу үшін M*, D*, χ², λ және 4 гистограмма.'],
+ nb:['Тақырып, мақсат, таңдаған параметрлер.',
+  'Әр таралу үшін: формуласы, M және D теориялық мәндері (бета: M = 0.4, D = 0.04; гамма: 3 және 3; лог-қалыпты: 1.133 және 0.365; Вейбулл: 0.886 және 0.215).',
+  'Нәтиже кестесі: <table><tr><th>Таралу</th><th>M*</th><th>M</th><th>D*</th><th>D</th><th>χ²</th></tr><tr><td>Бета</td><td>…</td><td>0.400</td><td>…</td><td>0.040</td><td>…</td></tr></table>',
+  'Төрт гистограмма (тығыздық қисығымен).',
+  'Қорытынды: әр таралу қай жерде қолданылады, модель теорияға сай ма.'],
+ qa:[['Гамма-таралуды неге көбейтінді арқылы аламыз?','−ln(r)/λ экспоненциалды шама береді. α экспоненциалды шаманың қосындысы = −(1/λ)·Σln rᵢ = −(1/λ)·ln(Π rᵢ).'],
+  ['Бета-таралу қандай мәндер алады?','Тек [0; 1] аралығындағы мәндер, сондықтан үлестерді, ықтималдықтарды модельдеуге ыңғайлы.'],
+  ['Лог-қалыпты шама теріс бола ма?','Жоқ, exp әрқашан оң. Сондықтан бағалар, табыстар сияқты оң шамалар үшін қолданылады.'],
+  ['Вейбулл таралуы қайда қолданылады?','Сенімділік теориясында: құрылғылардың, бөлшектердің жұмыс істеу уақыты.'],
+  ['Вейбулл үшін кері функция формуласын қалай шығардың?','r = 1 − exp(−(x/b)ᵃ). 1 − r да тең таралған, сондықтан r = exp(−(x/b)ᵃ) → x = b·(−ln r)^(1/a).']]},
+
+{n:6, shape:'target', title:'Монте-Карло әдісімен модельдеу', sub:'Ықтималдықты тәжірибемен бағалау.',
+ short:'Есепті мыңдаған рет «ойнап», сенімді аралық құру.', chips:['1-нұсқа: екі ракеталы жойғыш','β = 0.95','Аналитикалық тексеру','Оқулық: 6.1'],
+ aim:'<p>Нұсқа есебін Монте-Карло әдісімен шешетін бағдарлама құру. Бағаланған ықтималдық үшін β = 0.95 сенімді аралық құру және нәтижені аналитикалық шешіммен тексеру.</p>',
+ theory:'<p><strong>1-нұсқа есебі.</strong> Екі ракетасы бар жойғыш нысанаға жіберіледі. Шабуыл позициясына p₁ ықтималдықпен шығады. Шықса, екі ракетаны тәуелсіз ұшырады: әрқайсысы нысана маңына p₂ ықтималдықпен жетеді, жеткен ракета нысананы p₃ ықтималдықпен жояды. Нысананың жойылу ықтималдығы қандай?</p>'
+ +'<p><strong>Монте-Карло идеясы</strong>: оқиғаны компьютерде N рет «ойнаймыз» да, сәтті жағдайлар үлесін есептейміз:</p>'
+ +F('P* = m / N,&nbsp;&nbsp; m — сәтті тәжірибелер саны')
+ +'<p>Бір тәжірибеде кездейсоқ r санын аламыз: r &lt; p болса, оқиға болды деп есептейміз. Біздің есепте бір тәжірибеге 5 кездейсоқ сан керек (позиция + екі ракетаға екі-екіден).</p>'
+ +'<p><strong>Сенімді аралық</strong> (β = 0.95, t = 1.96):</p>'
+ +F('P* − t·√(P*(1−P*)/N) ≤ P ≤ P* + t·√(P*(1−P*)/N)')
+ +'<p><strong>Аналитикалық шешім.</strong> Бір ракетаның нысананы жою ықтималдығы p₂p₃. Екеуі де жоймау ықтималдығы (1 − p₂p₃)². Сондықтан:</p>'
+ +F('P = p₁ · (1 − (1 − p₂p₃)²)')
+ +'<p>p₁ = 0.8, p₂ = 0.6, p₃ = 0.7 болса: P = 0.8·(1 − 0.58²) = 0.8·0.6636 = 0.5309.</p>'
+ +BOX('Қарапайым тілмен','Тиынды 10 рет лақтырсаң, елтаңба 7 рет түсуі мүмкін. 10 000 рет лақтырсаң — шамамен 5000. Тәжірибе неғұрлым көп болса, үлес шын ықтималдыққа соғұрлым жақын. Сенімді аралық — «шын мән осы жерде 95% сеніммен» дегенді білдіреді.'),
+ variant:'Есепте p₁, p₂, p₃ мәндері берілмеген. Кодта мысал ретінде 0.8; 0.6; 0.7 алынды, оқытушы берген мәндерді қой.',
+ demo:'mc', demoHint:'N өскенде P* сызығы аналитикалық мәнге (үзік сызық) жабысады, ал сенімді аралық тарылады.',
+ code:['p₁, p₂, p₃, N параметрлері.','Цикл: позиция → екі ракета → жойылды ма.','P*, сенімді аралық, аналитикалық P.','Аналитикалық мән аралыққа түсе ме, тексереміз.','N = 100…100 000 үшін P* қалай өзгереді.'],
+ nb:['Тақырып, мақсат, есептің шарты (қысқаша).',
+  'Оқиғалар ағашын сал: позиция (p₁) → ракета 1 (p₂·p₃), ракета 2 (p₂·p₃).',
+  'Аналитикалық шешім: P = p₁(1 − (1 − p₂p₃)²) және сандармен есебі.',
+  'Модельдеу алгоритмі (блок-схема немесе қадамдар).',
+  'Нәтижелер: N, m, P*, сенімді аралық, аналитикалық P. N өзгергендегі P* кестесі.',
+  'Қорытынды: аналитикалық мән сенімді аралыққа түсті ме.'],
+ qa:[['Монте-Карло әдісінің мәні неде?','Кездейсоқ процесті компьютерде көп рет қайталап, оқиғаның жиілігін ықтималдықтың бағасы ретінде алу.'],
+  ['Оқиға болды ма, қалай шешесің?','Кездейсоқ r ∈ [0; 1) аламыз, r &lt; p болса оқиға болды.'],
+  ['Сенімді аралық нені көрсетеді?','Шын ықтималдық β = 0.95 сеніммен жататын аралықты.'],
+  ['Дәлдікті екі есе арттыру үшін N қанша есе өсуі керек?','Қате 1/√N-ге пропорционал, сондықтан N-ді 4 есе арттыру керек.'],
+  ['Аналитикалық формуланы қалай шығардың?','Бір ракета жою ықтималдығы p₂p₃, екеуі де жоймауы (1−p₂p₃)², демек ең болмаса біреуі жояды: 1 − (1−p₂p₃)². Оны позицияға шығу ықтималдығы p₁-ге көбейтеміз.']]},
+
+{n:7, shape:'walk', title:'Кездейсоқ кезуді модельдеу', sub:'Мас жаяу жүргіншінің жолы.',
+ short:'Бір өлшемді кездейсоқ кезу, M = 20 қадам.', chips:['1-нұсқа: бір өлшемді','M = 20 қадам','Қалыпты жуықтау','Оқулық: 6.2'],
+ aim:'<p>Кездейсоқ кезудің имитациялық моделін жасау. Көп тәжірибе нәтижесінде жаяу жүргіншінің кететін қашықтығының статистикалық таралуын (гистограмма, F*(x)) құру және оны белгілі заңмен жуықтау.</p>',
+ theory:'<p><strong>1-нұсқа</strong>: бір өлшемді кездейсоқ кезу. Жаяу жүргінші x = 0 нүктесінен бастайды. Әр қадамда 0.5 ықтималдықпен оңға (+1), 0.5 ықтималдықпен солға (−1) жүреді. M = 20 қадамнан кейін бастан қанша қашықтыққа кетеді?</p>'
+ +F('x<sub>M</sub> = s₁ + s₂ + … + s<sub>M</sub>,&nbsp;&nbsp; sᵢ = ±1')
+ +'<p><strong>Теориялық нәтижелер:</strong></p>'
+ +F('⟨x⟩ = 0,&nbsp;&nbsp; ⟨x²⟩ = M = 20,&nbsp;&nbsp; √⟨x²⟩ = √M ≈ 4.47,&nbsp;&nbsp; ⟨|x|⟩ ≈ √(2M/π) ≈ 3.57')
+ +'<p>Орташа координата 0, өйткені оңға да, солға да бірдей жүреді. Бірақ орташа <em>қашықтық</em> 0 емес: жүргінші бір жаққа ауып кетеді. ⟨|x|⟩-тің дәл мәнін биномдық таралу береді: 3.524.</p>'
+ +'<p><strong>Таралу заңымен жуықтау.</strong> x<sub>M</sub> — M тәуелсіз шаманың қосындысы, сондықтан ОШТ бойынша x<sub>M</sub> ≈ N(0; M). x тек жұп мәндер алатындықтан, гистограмма бағанының ені 2.</p>'
+ +BOX('Қарапайым тілмен','Тиын лақтырып, елтаңба түссе бір қадам алға, сан түссе бір қадам артқа жүр. 20 лақтырудан кейін көбіне бастапқы нүктеге жақын тұрасың, бірақ кейде 8–10 қадам алыс кетесің. Мыңдаған адам осылай жүрсе, олардың соңғы орындары «қоңырау» құрайды.'),
+ variant:'Басқа нұсқалар: екі өлшемді кезу (x, y бойынша), сіңіретін экран, тор бойынша «аралар». Идея бірдей, тек қадам бағыттары өзгереді.',
+ demo:'walk', demoHint:'Сол жақта алғашқы 40 жүргіншінің жолы, оң жақта барлығының қазіргі орны. Қадам өскен сайын «қоңырау» кеңейеді: ені √қадам-ға пропорционал.',
+ code:['M және N параметрлері.','N × M өлшемді ±1 қадамдар матрицасы.','Соңғы координата және қашықтық.','Орташа мәндер мен теорияны салыстыру, биномдық дәл мән.','Жолдар графигі және соңғы орын гистограммасы.'],
+ nb:['Тақырып, мақсат, есеп шарты.',
+  'Модель: xₘ = Σsᵢ, sᵢ = ±1 ықтималдығы 0.5.',
+  'Теориялық мәндер: ⟨x⟩ = 0, ⟨x²⟩ = M, ⟨|x|⟩ ≈ √(2M/π).',
+  'Нәтижелер кестесі: модель мен теория.',
+  '2–3 жүргіншінің жолын (қадам — x) және гистограмманы сал.',
+  'Қорытынды: соңғы координата N(0; M) заңына жуықтайды ма.'],
+ qa:[['Неге орташа координата 0, ал орташа қашықтық 0 емес?','Оңға және солға ығысулар бірін-бірі жояды, бірақ |x| әрқашан оң, сондықтан оның орташасы оң.'],
+  ['⟨x²⟩ неге M-ге тең?','x² = Σsᵢ² + Σsᵢsⱼ. sᵢ² = 1, ал әртүрлі қадамдардың көбейтіндісінің орташасы 0. Сондықтан ⟨x²⟩ = M.'],
+  ['Соңғы координата неге қалыпты заңға жақын?','Ол көп тәуелсіз қадамдардың қосындысы, ОШТ бойынша қалыпты заңға жақындайды.'],
+  ['Неге x тек жұп мәндер алады?','M = 20 жұп. Оң қадамдар саны k болса, x = k − (20 − k) = 2k − 20, бұл әрқашан жұп.']]},
+
+{n:8, shape:'queue', title:'Жаппай қызмет көрсету жүйесін модельдеу', sub:'Кезектер, бас тарту, өткізу қабілеті.',
+ short:'Бас тартуы бар бір арналы ЖҚЖ: модель мен формула.', chips:['1-нұсқа: телефон желісі','λ = 0.95 1/мин','t = 1 мин','Оқулық: 7.1–7.2, 7.5'],
+ aim:'<p>Нұсқа бойынша ЖҚЖ (жаппай қызмет көрсету жүйесі) модельдеу бағдарламасын құру. Жүйенің негізгі сипаттамаларын бағалау және оларды 7-тараудағы аналитикалық формулалармен салыстыру.</p>',
+ theory:'<p><strong>1-нұсқа.</strong> Бір телефон желісі — бас тартуы бар бір арналы ЖҚЖ. Желі бос емес кезде келген қоңырауға бас тартылады. Ағын қарапайым, қарқындылығы λ = 0.95 қоңырау/мин, әңгіменің орташа ұзақтығы t = 1 мин.</p>'
+ +'<p><strong>Негізгі ұғымдар:</strong></p><ul><li><strong>λ</strong> — кіріс ағынының қарқындылығы (минутына қанша қоңырау).</li><li><strong>μ = 1/t</strong> — қызмет көрсету қарқындылығы.</li><li><strong>Қарапайым ағын</strong> — келулер арасындағы уақыт экспоненциалды: τ = −ln(r)/λ.</li></ul>'
+ +'<p>Жүйенің екі күйі бар: S₀ — бос, S₁ — бос емес. Стационарлы режимдегі формулалар:</p>'
+ +F('P₀ = μ/(λ+μ) = 0.5128&nbsp;&nbsp;&nbsp; P<sub>отк</sub> = λ/(λ+μ) = 0.4872<br>Q = 1 − P<sub>отк</sub> = 0.5128&nbsp;&nbsp;&nbsp; A = λ·Q = 0.4872 қоңырау/мин').replace('<div class="fm">','<div class="fm" style="white-space:normal">')
+ +'<p>Q — қызмет көрсетілген қоңыраулар үлесі (салыстырмалы өткізу қабілеті), A — минутына қанша қоңырау қызмет алады (абсолютті өткізу қабілеті).</p>'
+ +'<p><strong>Оқиғалы модельдеу.</strong> Уақытты келесі оқиғаға «секіртеміз»: келесі қоңырау қашан келеді, желі қашан босайды. Қоңырау келгенде желі бос болса — қызмет көрсетеміз, әйтпесе бас тартамыз. Соңында үлестерді санаймыз.</p>'
+ +BOX('Қарапайым тілмен','Бір ғана кассасы бар дүкен, кезек жоқ: касса бос емес болса, адам бұрылып кетеді. Адамдар минутына шамамен 1 келеді, әрқайсысына шамамен 1 минут кетеді — сондықтан жартысына жуығы кетіп қалады.'),
+ variant:'Кезегі бар немесе көп арналы нұсқаларда формулалар басқа (7.2–7.3 бөлімдер), ал модельдеу логикасы сол: келу → бос арна бар ма → кезек бар ма.',
+ demo:'queue', demoHint:'Ақ бағандар — желі бос емес уақыт. Толық нүкте — қызмет көрсетілген қоңырау, шеңбер — бас тартылған. λ-ны үлкейтсең, бас тарту өседі.',
+ code:['λ, t, модельдеу уақыты T.','Цикл: келесі қоңырау уақыты <code>rng.exponential(1/λ)</code>.','Желі бос болса — қызмет уақытын генерациялап, босау уақытын жазамыз.','Бос емес болса — бас тарту санағышын арттырамыз.','Модель мен формуланы бір кестеде салыстырамыз.'],
+ nb:['Тақырып, мақсат, нұсқа шарты (λ = 0.95, t = 1, μ = 1).',
+  'Күйлер графын сал: S₀ ⇄ S₁ (λ — оңға, μ — солға).',
+  'Формулалар және есеп:'+F('P₀ = 1/(0.95+1) = 0.5128, P<sub>отк</sub> = 0.95/1.95 = 0.4872, A = 0.95·0.5128 = 0.4872'),
+  'Модельдеу алгоритмінің блок-схемасы.',
+  'Кесте: сипаттама | модель | формула.',
+  'Қорытынды: модель формуламен сәйкес пе, жүйе тиімді ме (жартысына жуық қоңырау жоғалады).'],
+ qa:[['ЖҚЖ дегеніміз не?','Талаптар (қоңыраулар, клиенттер) келіп, арналарда қызмет алатын жүйе: касса, телефон желісі, жанармай бекеті.'],
+  ['Қарапайым ағынның қасиеттері?','Стационарлы, кейінгі әсерсіз және ординарлы. Келулер арасындағы уақыт экспоненциалды.'],
+  ['P_отк формуласын түсіндір.','Стационарлы режимде λP₀ = μP₁ және P₀ + P₁ = 1. Шешсек P₁ = λ/(λ+μ). Бас тарту желі бос емес кезде болады, яғни P_отк = P₁.'],
+  ['Экспоненциалды уақытты қалай генерациялайсың?','Кері функция әдісімен: τ = −ln(r)/λ.'],
+  ['Жүйені қалай жақсартуға болады?','Екінші арна қосу немесе кезек орнын енгізу — сонда бас тарту ықтималдығы азаяды.']]},
+
+{n:9, shape:'hex', title:'Тәжірибені тактикалық жоспарлау', sub:'Қанша тәжірибе жеткілікті.',
+ short:'Берілген дәлдік үшін тәжірибе санын есептеу.', chips:['7-зертхана моделі','β = 0.95','Орташа мән + дисперсия','Оқулық: 8.3'],
+ aim:'<p>7-зертхана моделі (кездейсоқ кезу) негізінде тәжірибені жоспарлау. 1-бөлім: параметрдің орташа мәнін берілген дәлдікпен бағалау үшін тәжірибе санын анықтау. 2-бөлім: дисперсияны берілген дәлдікпен бағалау үшін тәжірибе санын анықтау.</p>',
+ theory:'<p><strong>Тактикалық жоспарлау</strong> — модельді қанша рет іске қосу керегін алдын ала есептеу. Аз болса — нәтиже дәл емес, көп болса — уақыт босқа кетеді.</p>'
+ +'<p><strong>1-қадам — сынамалық тәжірибе.</strong> Модельді аз рет (мысалы, 100) іске қосып, параметрдің σ* (стандарт ауытқу) бағасын аламыз.</p>'
+ +'<p><strong>2-қадам — орташа мән үшін N.</strong> Қате ε-нан аспауы үшін (β = 0.95, t = 1.96):</p>'
+ +F('N = (t · σ / ε)²')
+ +'<p><strong>3-қадам — дисперсия үшін N.</strong> Дисперсияны ε₂ дәлдікпен бағалау үшін:</p>'
+ +F('N = 1 + 2·(t · D / ε₂)²,&nbsp;&nbsp; D = σ²')
+ +'<p><strong>Таралу белгісіз болса</strong> — Чебышев теоремасы (қаупі аз, бірақ N үлкен шығады):</p>'
+ +F('N = σ² / ((1 − β) · ε²)')
+ +'<p>Соңында сынама таралуының қалыпты заңға жақын екенін тексереміз (гистограмма, асимметрия, эксцесс). Жақын болса, қалыпты формуланы қолдану орынды.</p>'
+ +BOX('Қарапайым тілмен','Сорпа тұзын тексеру үшін бүкіл қазанды ішпейсің, бір қасық жеткілікті — бірақ сорпа жақсы араласса ғана. σ — «сорпа қаншалықты біркелкі емес», ε — «қаншалықты дәл білгің келеді». Біркелкі емес болса немесе дәлірек білгің келсе — көбірек қасық керек.'),
+ variant:'Барлық нұсқада 7-зертханадағы өз есебің алынады. Мұнда 1-нұсқа: M = 20 қадамдағы қашықтық |x|.',
+ demo:'plan', demoHint:'ε-ны екі есе азайтсаң, N төрт есе өседі. Чебышев бағасы қалыпты формуладан бірнеше есе үлкен.',
+ code:['<code>experiment(n)</code> — 7-зертханадағы модель.','Сынама: 100 тәжірибе, σ* бағасы.','N = (tσ/ε)² есептеп, негізгі тәжірибені жүргіземіз.','Дисперсия үшін N есептеп, тағы жүргіземіз.','Асимметрия мен эксцесс — қалыпты жуықтаудың орындылығы.'],
+ nb:['Тақырып, мақсат, қандай параметрді бағалаймыз (⟨|x|⟩, M = 20).',
+  'Сынама нәтижесі: N₀ = 100, ⟨|x|⟩*, σ*.',
+  '1-бөлім: N = (tσ/ε)² формуласы және есеп (σ ≈ 2.8, ε = 0.1 → N ≈ 3000).',
+  '2-бөлім: N = 1 + 2(tD/ε₂)² формуласы және есеп.',
+  'Негізгі тәжірибе нәтижелері: баға ± қате, теориямен салыстыру.',
+  'Қорытынды: жоспарланған N жеткілікті болды ма.'],
+ qa:[['Неге алдымен сынамалық тәжірибе керек?','N формуласында σ бар, бірақ ол белгісіз. Оны аз тәжірибеден бағалаймыз.'],
+  ['ε екі есе азайса, N қалай өзгереді?','N ε²-ға кері пропорционал, сондықтан 4 есе өседі.'],
+  ['Чебышев формуласы қашан қолданылады?','Параметрдің таралу заңы белгісіз болғанда. Ол кез келген таралуға жарайды, бірақ N үлкенірек береді.'],
+  ['t = 1.96 қайдан шықты?','Стандарт қалыпты таралуда P(|z| &lt; 1.96) = 0.95.']]},
+
+{n:10, shape:'graph', title:'Pilgrim құралымен ЖҚЖ модельдеу', sub:'Сол есеп, бірақ дайын пакетпен.',
+ short:'Pilgrim түйіндері мен 8-зертханамен салыстыру.', chips:['8-зертхана, 1-нұсқа','Pilgrim + Gem','Visual C++','Оқулық: 9-тарау'],
+ aim:'<p>Pilgrim модельдеу құралын пайдаланып, 8-зертхананың нұсқа есебі бойынша ЖҚЖ модельдеуді орындау. Нәтижені 8-зертханада алынған нәтижелермен салыстыру.</p>',
+ theory:'<p><strong>Pilgrim</strong> — имитациялық модельдеу пакеті. Модель C++ тілінде <strong>граф</strong> ретінде жазылады: түйіндер (nodes) арқылы <strong>транзактілер</strong> (қоңыраулар, клиенттер) қозғалады.</p>'
+ +'<p><strong>Біздің модельге керек түйіндер:</strong></p><ul><li><code>ag</code> — генератор: транзактілерді берілген заңмен шығарады (expo, орташа 1/λ).</li><li><code>key</code> — клапан: транзактіні шарт бойынша бағыттайды (желі бос па?).</li><li><code>serv</code> — қызмет көрсету құрылғысы (арна саны, қызмет уақыты).</li><li><code>queue</code> — кезек (бізде жоқ, өйткені бас тартуы бар жүйе).</li><li><code>term</code> — терминатор: транзакт жүйеден шығады, статистика жиналады.</li></ul>'
+ +'<p><strong>Жұмыс реті:</strong></p><ol><li>Gem графикалық құрастырушысында граф саламыз: ag → key → serv → term, key → term (бас тартылғандар).</li><li>ModBeg батырмасы арқылы модельдің жалпы параметрлерін береміз (атауы, модельдеу уақыты).</li><li>«Іске қосу / графиктің дұрыстығын тексеру», содан кейін «Орындау / C++ файлын генерациялау».</li><li>Visual C++-та Win32 жобасын ашып, файлды және Pilgrim.lib, Comctl32.lib, Pilgrim.res, Pilgrim.h кітапханаларын қосамыз.</li><li>Компиляциялап, іске қосамыз. Нәтиже <code>pilgrim.rep</code> файлында шығады.</li></ol>'
+ +BOX('Қарапайым тілмен','8-зертханада модельді өзің қолмен жаздың. Pilgrim — дайын «Лего»: генератор, клапан, құрылғы, терминатор блоктарын қосасың, ал есептеуді пакет өзі жасайды. Нәтижелер сәйкес келуі керек.')
+ +'<p><strong>Pilgrim жоқ болса.</strong> Пакет ескі Visual C++ ортасын қажет етеді. Компьютерде орнату мүмкін болмаса, төмендегі Python коды Pilgrim логикасын (сол түйіндермен) қайталайды — оқытушыдан қай нұсқа қабылданатынын сұра.</p>',
+ variant:'8-зертханадағы 1-нұсқа: λ = 0.95 1/мин, t = 1 мин, бір арна, кезек жоқ.',
+ demo:'pilgrim', demoHint:'Әр нүкте — транзакт. Ол ag-дан шығады, key желінің бос-бостығын тексереді, сосын serv-ке немесе бас тарту терминаторына жібереді.',
+ cpp:true,
+ code:['Pilgrim түйін-класстарын жасаймыз: ag, serv, екі term.','Оқиғалар күнтізбесі (heapq) — Pilgrim ішінде де осындай.','arrive оқиғасы: келесі транзактіні жоспарлап, key шартын тексереміз.','leave оқиғасы: желі босайды, транзакт term-ге түседі.','pilgrim.rep сияқты есеп және 8-зертханамен салыстыру.'],
+ nb:['Тақырып, мақсат, 8-зертхана есебінің шарты.',
+  'Модель графын сал: ag → key → serv → term(сөйлескендер), key → term(бас тартылғандар).',
+  'Әр түйіннің параметрлерін жаз: ag — expo, 1/0.95 мин; serv — 1 арна, expo, 1 мин.',
+  'Pilgrim бағдарламасының мәтіні (немесе Python баламасы).',
+  'Салыстыру кестесі: <table><tr><th>Сипаттама</th><th>Формула</th><th>8-зерт.</th><th>Pilgrim</th></tr><tr><td>P<sub>отк</sub></td><td>0.4872</td><td>…</td><td>…</td></tr><tr><td>Жүктеме</td><td>0.4872</td><td>…</td><td>…</td></tr></table>',
+  'Қорытынды: пакет пен өз бағдарламаңның нәтижелері сәйкес пе, пакеттің артықшылығы неде.'],
+ qa:[['Транзакт дегеніміз не?','Модель арқылы қозғалатын объект: біздің есепте — бір телефон қоңырауы.'],
+  ['ag, serv, term түйіндері не істейді?','ag — транзактілерді шығарады, serv — қызмет көрсетеді, term — транзактіні жойып, статистиканы жинайды.'],
+  ['key түйіні не үшін керек?','Транзактіні шарт бойынша бағыттау үшін: желі бос болса — serv-ке, бос емес болса — бас тарту терминаторына.'],
+  ['Pilgrim нәтижелері 8-зертханамен неге дәл сәйкес келмейді?','Екеуі де кездейсоқ модель. Айырма тек статистикалық ауытқу, модельдеу уақыты өскенде азаяды.'],
+  ['Дайын пакеттің артықшылығы?','Модельді граф түрінде тез құру, статистиканы автоматты жинау, қате аз.']]}
+];
+/*LABS_RU*/
+
+
+/* ---------- helpers ---------- */
+const $ = (s,el=document)=>el.querySelector(s);
+const esc = s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function hl(src){
+  return esc(src).split('\n').map(line=>{
+    let i=line.indexOf('#'); let code=line, com='';
+    if(i>=0){ const q=(line.slice(0,i).match(/"/g)||[]).length; if(q%2===0){code=line.slice(0,i);com=line.slice(i);} }
+    code=code.replace(/("[^"]*"|'[^']*')/g,'<span class="s">$1</span>')
+      .replace(/\b(import|from|as|def|for|in|if|else|elif|while|return|break|class|True|False|and|or|not|print)\b(?![^<]*<\/span>)/g,'<span class="k">$1</span>')
+      .replace(/\b(\d+\.?\d*)\b(?![^<]*<\/span>)/g,'<span class="d">$1</span>');
+    return code+(com?'<span class="c">'+com+'</span>':'');
+  }).join('\n');
+}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>{e.classList.remove('on')},1600)}
+function copy(t){navigator.clipboard.writeText(t).then(()=>toast(tr('Көшірілді','Скопировано')),()=>toast(tr('Көшіру мүмкін болмады — кодты белгілеп ал','Не удалось скопировать — выдели код вручную')))}
+function fit(c){const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=Math.max(1,r.width*d);c.height=Math.max(1,r.height*d);const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return [x,r.width,r.height]}
+const fx=(v,n=4)=>Number.isFinite(v)?v.toFixed(n):'—';
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const vari=a=>{const m=mean(a);return a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1)};
+function gauss(){let s=0;for(let i=0;i<12;i++)s+=Math.random();return s-6}
+function lgam(z){const g=7,c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61503916999185,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<g+2;i++)x+=c[i]/(z+i);const t=z+g+0.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x)}
+const npdf=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s))/(s*Math.sqrt(2*Math.PI));
+
+function axes(ctx,W,H,P,lo,hi){ctx.strokeStyle='#2a2a2a';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(P.l,H-P.b+.5);ctx.lineTo(W-P.r,H-P.b+.5);ctx.stroke();ctx.fillStyle='#777';ctx.font='12px "Inter Tight",system-ui,sans-serif';ctx.textAlign='left';ctx.fillText(+lo.toFixed(2),P.l,H-P.b+16);ctx.textAlign='right';ctx.fillText(+hi.toFixed(2),W-P.r,H-P.b+16);ctx.textAlign='left'}
+function drawHist(c,data,lo,hi,K,pdf,opt={}){
+  const [ctx,W,H]=fit(c);ctx.clearRect(0,0,W,H);const P={l:14,r:14,t:30,b:26};
+  const cnt=new Array(K).fill(0),w=(hi-lo)/K;let n=0;
+  for(const v of data){const i=Math.floor((v-lo)/w);if(i>=0&&i<K){cnt[i]++;}n++}
+  const dens=cnt.map(v=>n?v/(n*w):0);
+  let ymax=Math.max(...dens,1e-9);
+  if(pdf){for(let i=0;i<=120;i++){const v=pdf(lo+(hi-lo)*i/120);if(Number.isFinite(v))ymax=Math.max(ymax,v)}}
+  if(opt.ymax)ymax=opt.ymax;ymax*=1.08;
+  const X=v=>P.l+(v-lo)/(hi-lo)*(W-P.l-P.r),Y=v=>H-P.b-v/ymax*(H-P.t-P.b);
+  for(let i=0;i<K;i++){const x0=X(lo+i*w),x1=X(lo+(i+1)*w),y=Y(dens[i]);ctx.fillStyle='rgba(255,255,255,.13)';ctx.fillRect(x0+1,y,x1-x0-2,H-P.b-y);ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillRect(x0+1,y,x1-x0-2,1.2)}
+  if(pdf){ctx.strokeStyle='#ff8a7a';ctx.lineWidth=1.6;ctx.beginPath();for(let i=0;i<=200;i++){const xv=lo+(hi-lo)*i/200,v=pdf(xv);const yy=Y(Math.min(v,ymax*2));i?ctx.lineTo(X(xv),yy):ctx.moveTo(X(xv),yy)}ctx.stroke()}
+  if(opt.hline!=null){ctx.setLineDash([4,4]);ctx.strokeStyle='#ff8a7a';ctx.beginPath();ctx.moveTo(P.l,Y(opt.hline));ctx.lineTo(W-P.r,Y(opt.hline));ctx.stroke();ctx.setLineDash([])}
+  axes(ctx,W,H,P,lo,hi);return cnt;
+}
+function fig(id,cap){return '<div class="fig"><span class="cap" aria-hidden="true">'+cap+'</span><canvas id="'+id+'" role="img" aria-label="'+cap.replace(/"/g,'')+'"></canvas></div>'}
+function stat(id,l){return '<div>'+l+'<b id="'+id+'">—</b></div>'}
+function rng(id,l,min,max,step,val){return '<label><span>'+l+': <b id="'+id+'v">'+val+'</b></span><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"></label>'}
+function bindR(root,ids,cb){ids.forEach(id=>{const e=$('#'+id,root);e.addEventListener('input',()=>{$('#'+id+'v',root).textContent=e.value;cb()})})}
+const V=(root,id)=>parseFloat($('#'+id,root).value);
+
+/* ---------- demos ---------- */
+const DEMOS={
+lcg(root){
+  root.innerHTML='<div class="ctl"><label><span>a</span><input type="number" id="a" value="5"></label><label><span>y₀</span><input type="number" id="y0" value="4003"></label><label><span>m</span><select id="m"><option value="4096" selected>4096 (2¹²)</option><option value="65536">65536 (2¹⁶)</option><option value="2147483647">2³¹ − 1</option></select></label>'+rng('n','N',64,4096,64,256)+'</div><div class="figs">'+fig('c1',''+tr('Жұптар (xᵢ, xᵢ₊₁)','Пары (xᵢ, xᵢ₊₁)')+'')+fig('c2',''+tr('Гистограмма, K = 16','Гистограмма, K = 16')+'')+'</div><div class="stats">'+stat('sM','M* (0.5)')+stat('sD','D* (0.0833)')+stat('sT',''+tr('Период T','Период T')+'')+stat('sF',''+tr('Алғашқы x','Первые x')+'')+'</div>';
+  const run=()=>{const a=Math.round(V(root,'a')),y0=Math.round(V(root,'y0')),m=Number($('#m',root).value),n=V(root,'n');
+    const mm=BigInt(m),aa=BigInt(a);let y=BigInt(y0)%mm;const xs=[];
+    for(let i=0;i<n;i++){y=(aa*y)%mm;xs.push(Number(y)/m)}
+    let T='>'+20000;let z=BigInt(y0)%mm,first=(aa*z)%mm;z=first;for(let i=1;i<=20000;i++){z=(aa*z)%mm;if(z===first){T=String(i);break}}
+    const [ctx,W,H]=fit($('#c1',root));ctx.clearRect(0,0,W,H);const S=Math.min(W,H)-50,ox=(W-S)/2,oy=32;ctx.strokeStyle='#2a2a2a';ctx.strokeRect(ox+.5,oy+.5,S,S);ctx.fillStyle='rgba(255,255,255,.85)';
+    for(let i=0;i<xs.length-1;i++){ctx.fillRect(ox+xs[i]*S-1,oy+S-xs[i+1]*S-1,2,2)}
+    drawHist($('#c2',root),xs,0,1,16,null,{hline:1});
+    $('#sM',root).textContent=fx(mean(xs));$('#sD',root).textContent=fx(vari(xs));$('#sT',root).textContent=T;$('#sF',root).textContent=xs.slice(0,3).map(v=>v.toFixed(3)).join('; ');};
+  ['a','y0','m'].forEach(i=>$('#'+i,root).addEventListener('input',run));bindR(root,['n'],run);run();window.addEventListener('resize',run);return()=>window.removeEventListener('resize',run);
+},
+darts(root){
+  root.innerHTML='<div class="ctl"><label><span>'+tr('Сандар көзі','Источник чисел')+'</span><select id="src"><option value="lcg">'+tr('Лемер, 1-зертхана (N = 256)','Лемер, лаба 1 (N = 256)')+'</option><option value="rnd">Math.random</option></select></label><div class="btns"><button class="btn" id="b1">'+tr('+100 нүкте','+100 точек')+'</button><button class="btn" id="b2">+1000</button><button class="btn" id="b0">'+tr('Тазалау','Очистить')+'</button></div></div><div class="figs">'+fig('c1',''+tr('Бірлік квадрат және ширек шеңбер','Единичный квадрат и четверть круга')+'')+fig('c2',''+tr('2Nc/N және шекаралар','2Nc/N и границы')+'')+'</div><div class="stats">'+stat('sN',''+tr('Нүкте саны','Число точек')+'')+stat('sC','Nc')+stat('sP','2Nc/N (π/4 = 0.7854)')+stat('sR',tr('Нәтиже','Результат'))+stat('sPi','π ≈')+'</div>';
+  let pts=[],hist=[];const lcg=[];{let y=4003;for(let i=0;i<256;i++){y=(5*y)%4096;lcg.push(y/4096)}}
+  const add=k=>{const src=$('#src',root).value;for(let i=0;i<k;i++){if(src==='lcg'){if(pts.length>=128)break;const j=pts.length*2;pts.push([lcg[j],lcg[j+1]])}else pts.push([Math.random(),Math.random()]);if(pts.length%5===0)hist.push(cur())}draw()};
+  const cur=()=>{let c=0;for(const p of pts)if(p[0]*p[0]+p[1]*p[1]<1)c++;return c/pts.length};
+  const draw=()=>{const [ctx,W,H]=fit($('#c1',root));ctx.clearRect(0,0,W,H);const S=Math.min(W,H)-50,ox=(W-S)/2,oy=32;ctx.strokeStyle='#333';ctx.strokeRect(ox+.5,oy+.5,S,S);ctx.beginPath();ctx.arc(ox,oy+S,S,-Math.PI/2,0);ctx.strokeStyle='#ff8a7a';ctx.stroke();
+    let c=0;for(const p of pts){const ins=p[0]*p[0]+p[1]*p[1]<1;if(ins)c++;ctx.fillStyle=ins?'rgba(255,255,255,.9)':'rgba(255,255,255,.28)';ctx.fillRect(ox+p[0]*S-1.5,oy+S-p[1]*S-1.5,3,3)}
+    const n=pts.length*2,ph=n?2*c/n:NaN,d=n?1.96*Math.sqrt(Math.PI*(4-Math.PI)/(8*n)):NaN,ok=ph>=Math.PI/4-d&&ph<=Math.PI/4+d;
+    $('#sN',root).textContent=pts.length;$('#sC',root).textContent=c;$('#sP',root).textContent=fx(ph);const r=$('#sR',root);r.textContent=n?(ok?''+tr('қабылданады','принимается')+'':''+tr('қабылданбайды','не принимается')+''):'—';r.className=n?(ok?'ok':'bad'):'';$('#sPi',root).textContent=n?fx(4*c/pts.length):'—';
+    const [g,W2,H2]=fit($('#c2',root));g.clearRect(0,0,W2,H2);const P={l:14,r:14,t:30,b:26};const lo=0.6,hi=1.0;const Y=v=>H2-P.b-(v-lo)/(hi-lo)*(H2-P.t-P.b);const L=Math.max(hist.length,2);const X=i=>P.l+i/(L-1)*(W2-P.l-P.r);
+    g.fillStyle='rgba(255,255,255,.06)';g.beginPath();for(let i=0;i<L;i++){const nn=Math.max((i+1)*10,10),dd=1.96*Math.sqrt(Math.PI*(4-Math.PI)/(8*nn));g.lineTo(X(i),Y(Math.min(hi,Math.PI/4+dd)))}for(let i=L-1;i>=0;i--){const nn=Math.max((i+1)*10,10),dd=1.96*Math.sqrt(Math.PI*(4-Math.PI)/(8*nn));g.lineTo(X(i),Y(Math.max(lo,Math.PI/4-dd)))}g.fill();
+    g.setLineDash([4,4]);g.strokeStyle='#ff8a7a';g.beginPath();g.moveTo(P.l,Y(Math.PI/4));g.lineTo(W2-P.r,Y(Math.PI/4));g.stroke();g.setLineDash([]);
+    g.strokeStyle='#fff';g.lineWidth=1.4;g.beginPath();hist.forEach((v,i)=>{i?g.lineTo(X(i),Y(Math.max(lo,Math.min(hi,v)))):g.moveTo(X(i),Y(Math.max(lo,Math.min(hi,v))))});g.stroke();g.fillStyle='#777';g.font='12px "Inter Tight",system-ui,sans-serif';g.fillText('π/4',W2-P.r-24,Y(Math.PI/4)-6)};
+  $('#b1',root).onclick=()=>add(100);$('#b2',root).onclick=()=>add(1000);$('#b0',root).onclick=()=>{pts=[];hist=[];draw()};$('#src',root).onchange=()=>{pts=[];hist=[];draw()};
+  add(128);window.addEventListener('resize',draw);return()=>window.removeEventListener('resize',draw);
+},
+reject(root){
+  const f=x=>(x<0.5||x>=1.5)?1.2*(x-1)**2:0.3;const Fi=r=>{if(r<0.35)return 1-Math.cbrt((0.4-r)/0.4);if(r<0.65)return (r-0.2)/0.3;return 1+Math.cbrt((r-0.6)/0.4)};
+  root.innerHTML='<div class="ctl"><label><span>'+tr('Әдіс','Метод')+'</span><select id="md"><option value="rej">'+tr('Іріктеу (1-нұсқа)','Отбор (вариант 1)')+'</option><option value="inv">'+tr('Кері функция','Обратная функция')+'</option></select></label><div class="btns"><button class="btn" id="b1">+200</button><button class="btn" id="bA">Автомат</button><button class="btn" id="b0">'+tr('Тазалау','Очистить')+'</button></div></div><div class="figs">'+fig('c1',''+tr('f(x) және нүктелер','f(x) и точки')+'')+fig('c2','Гистограмма, K = 15')+'</div><div class="stats">'+stat('sT',tr('Тәжірибе','Испытаний'))+stat('sN',''+tr('Қабылданды','Принято')+'')+stat('sE',''+tr('Тиімділік (≈0.42)','Эффективность (≈0.42)')+'')+stat('sM','M* (1.0)')+stat('sD','D* (0.49)')+'</div>';
+  let pts=[],acc=[],raf=0,auto=false;
+  const add=k=>{const md=$('#md',root).value;for(let i=0;i<k;i++){if(md==='rej'){const x=2*Math.random(),y=1.2*Math.random(),ok=y<=f(x);pts.push([x,y,ok]);if(ok)acc.push(x)}else{const r=Math.random(),x=Fi(r);pts.push([x,r,true]);acc.push(x)}}if(pts.length>4000)pts=pts.slice(-4000);draw()};
+  const draw=()=>{const md=$('#md',root).value;const [ctx,W,H]=fit($('#c1',root));ctx.clearRect(0,0,W,H);const P={l:14,r:14,t:30,b:26};const X=v=>P.l+v/2*(W-P.l-P.r);
+    if(md==='rej'){const Y=v=>H-P.b-v/1.3*(H-P.t-P.b);ctx.strokeStyle='#2a2a2a';ctx.strokeRect(X(0)+.5,Y(1.2)+.5,X(2)-X(0),Y(0)-Y(1.2));
+      for(const p of pts){ctx.fillStyle=p[2]?'rgba(255,255,255,.85)':'rgba(255,255,255,.2)';ctx.fillRect(X(p[0])-1,Y(p[1])-1,2,2)}
+      ctx.strokeStyle='#ff8a7a';ctx.lineWidth=1.6;ctx.beginPath();for(let i=0;i<=300;i++){const x=2*i/300;i?ctx.lineTo(X(x),Y(f(x))):ctx.moveTo(X(x),Y(f(x)))}ctx.stroke()}
+    else{const Y=v=>H-P.b-v*(H-P.t-P.b);ctx.strokeStyle='#ff8a7a';ctx.lineWidth=1.6;ctx.beginPath();for(let i=0;i<=300;i++){const x=2*i/300,F=x<0.5?0.4*(x-1)**3+0.4:x<1.5?0.3*x+0.2:0.4*(x-1)**3+0.6;i?ctx.lineTo(X(x),Y(F)):ctx.moveTo(X(x),Y(F))}ctx.stroke();ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=1;for(const p of pts.slice(-40)){ctx.beginPath();ctx.moveTo(P.l,Y(p[1]));ctx.lineTo(X(p[0]),Y(p[1]));ctx.lineTo(X(p[0]),H-P.b);ctx.stroke()}ctx.fillStyle='#777';ctx.font='12px "Inter Tight",system-ui,sans-serif';ctx.fillText('r = F(x) → x = F⁻¹(r)',P.l+4,P.t+4)}
+    axes(ctx,W,H,P,0,2);drawHist($('#c2',root),acc,0,2,15,f);
+    $('#sT',root).textContent=md==='rej'?(pts.length>=4000?'4000+':pts.length):acc.length;$('#sN',root).textContent=acc.length;$('#sE',root).textContent=md==='rej'&&pts.length?fx(acc.length/Math.max(pts.length,1),2):'1.00';$('#sM',root).textContent=acc.length>1?fx(mean(acc),3):'—';$('#sD',root).textContent=acc.length>2?fx(vari(acc),3):'—'};
+  const loop=()=>{add(25);raf=requestAnimationFrame(loop)};
+  $('#b1',root).onclick=()=>add(200);$('#bA',root).onclick=()=>{auto=!auto;$('#bA',root).textContent=auto?''+tr('Тоқтату','Стоп')+'':'Автомат';auto?loop():cancelAnimationFrame(raf)};$('#b0',root).onclick=()=>{pts=[];acc=[];draw()};$('#md',root).onchange=()=>{pts=[];acc=[];add(300)};
+  add(400);window.addEventListener('resize',draw);return()=>{cancelAnimationFrame(raf);window.removeEventListener('resize',draw)};
+},
+normal(root){
+  root.innerHTML='<div class="ctl"><label><span>'+tr('Әдіс','Метод')+'</span><select id="md"><option value="clt">'+tr('ОШТ (n сан қосындысы)','ЦПТ (сумма n чисел)')+'</option><option value="apx">'+tr('Жуықтау әдісі','Аппроксимация')+'</option><option value="bm">Бокс–Мюллер</option></select></label>'+rng('k',''+tr('ОШТ: n','ЦПТ: n')+'',1,12,1,12)+rng('m','m',-3,6,0.1,3)+rng('s','σ²',0.1,3,0.1,1)+rng('N','N',200,20000,200,2000)+'</div><div class="figs one">'+fig('c1',''+tr('Гистограмма және N(m; σ²) тығыздығы','Гистограмма и плотность N(m; σ²)')+'')+'</div><div class="stats">'+stat('sM','M*')+stat('sD','D*')+stat('sNote',''+tr('Ескерту','Примечание')+'')+'</div>';
+  const run=()=>{const md=$('#md',root).value,k=V(root,'k'),m=V(root,'m'),s2=V(root,'s'),s=Math.sqrt(s2),N=V(root,'N');const xs=[];
+    for(let i=0;i<N;i++){let z;if(md==='clt'){let t=0;for(let j=0;j<k;j++)t+=Math.random();z=(t-k/2)/Math.sqrt(k/12)}else if(md==='apx'){const r=Math.random();z=Math.log((1+r)/(1-r))/Math.sqrt(8/Math.PI);if(Math.random()<0.5)z=-z}else{z=Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random())}xs.push(m+s*z)}
+    drawHist($('#c1',root),xs,m-4*s,m+4*s,30,x=>npdf(x,m,s));$('#sM',root).textContent=fx(mean(xs),3)+' ('+m+')';$('#sD',root).textContent=fx(vari(xs),3)+' ('+s2+')';
+    $('#sNote',root).textContent=md==='clt'?(k<4?''+tr('әлі қалыпты емес','ещё не нормальное')+'':''+tr('қоңырау пішіні','форма колокола')+''):md==='apx'?''+tr('құйрықтары қалыңдау','хвосты толще')+'':''+tr('дәл әдіс','точный метод')+'';};
+  $('#md',root).onchange=run;bindR(root,['k','m','s','N'],run);run();window.addEventListener('resize',run);return()=>window.removeEventListener('resize',run);
+},
+dist(root){
+  const D={beta:{n:'Бета(a; b)',p:['a',1,8,1,2],q:['b',1,8,1,3]},gamma:{n:'Гамма(α; λ)',p:['α',1,8,1,3],q:['λ',0.5,3,0.1,1]},logn:{n:''+tr('Лог-қалыпты(μ; σ)','Логнормальное(μ; σ)')+'',p:['μ',-1,1,0.1,0],q:['σ',0.1,1.2,0.05,0.5]},weib:{n:'Вейбулл(a; b)',p:['a',0.5,4,0.1,2],q:['b',0.5,3,0.1,1]}};
+  root.innerHTML='<div class="ctl"><label><span>'+tr('Таралу','Распределение')+'</span><select id="dd"><option value="beta">Бета</option><option value="gamma">Гамма</option><option value="logn"'+tr('>Лог-қалыпты<','>Логнормальное<')+'/option><option value="weib">Вейбулл</option></select></label><span id="sl"></span></div><div class="figs one">'+fig('c1',''+tr('Гистограмма (N = 5000) және теориялық тығыздық','Гистограмма (N = 5000) и теоретическая плотность')+'')+'</div><div class="stats">'+stat('sM','M* / M')+stat('sD','D* / D')+stat('sF',''+tr('Генерация формуласы','Формула генерации')+'')+'</div>';
+  const gam=(a,l)=>{let p=1;for(let i=0;i<a;i++)p*=1-Math.random();return -Math.log(p)/l};
+  const build=()=>{const d=D[$('#dd',root).value];$('#sl',root).outerHTML='<span id="sl" style="display:flex;gap:22px;flex-wrap:wrap">'+rng('p',d.p[0],d.p[1],d.p[2],d.p[3],d.p[4])+rng('q',d.q[0],d.q[1],d.q[2],d.q[3],d.q[4])+'</span>';bindR(root,['p','q'],run);run()};
+  const run=()=>{const t=$('#dd',root).value,p=V(root,'p'),q=V(root,'q'),N=5000,xs=[];let pdf,M,Dv,fm;
+    if(t==='beta'){for(let i=0;i<N;i++){const g1=gam(p,1),g2=gam(q,1);xs.push(g1/(g1+g2))}const lb=lgam(p)+lgam(q)-lgam(p+q);pdf=x=>x<=0||x>=1?0:Math.exp((p-1)*Math.log(x)+(q-1)*Math.log(1-x)-lb);M=p/(p+q);Dv=p*q/((p+q)**2*(p+q+1));fm='G₁/(G₁+G₂)'}
+    else if(t==='gamma'){for(let i=0;i<N;i++)xs.push(gam(p,q));pdf=x=>x<=0?0:Math.exp(p*Math.log(q)+(p-1)*Math.log(x)-q*x-lgam(p));M=p/q;Dv=p/(q*q);fm='−ln(Πrᵢ)/λ'}
+    else if(t==='logn'){for(let i=0;i<N;i++)xs.push(Math.exp(p+q*gauss()));pdf=x=>x<=0?0:Math.exp(-((Math.log(x)-p)**2)/(2*q*q))/(x*q*Math.sqrt(2*Math.PI));M=Math.exp(p+q*q/2);Dv=(Math.exp(q*q)-1)*Math.exp(2*p+q*q);fm='exp(μ + σz)'}
+    else{for(let i=0;i<N;i++)xs.push(q*Math.pow(-Math.log(1-Math.random()),1/p));pdf=x=>x<=0?0:(p/q)*Math.pow(x/q,p-1)*Math.exp(-Math.pow(x/q,p));const g1=Math.exp(lgam(1+1/p)),g2=Math.exp(lgam(1+2/p));M=q*g1;Dv=q*q*(g2-g1*g1);fm='b·(−ln r)^(1/a)'}
+    const sorted=xs.slice().sort((a,b)=>a-b);const hi=t==='beta'?1:sorted[Math.floor(N*0.99)];drawHist($('#c1',root),xs,0,hi,30,pdf);
+    $('#sM',root).textContent=fx(mean(xs),3)+' / '+fx(M,3);$('#sD',root).textContent=fx(vari(xs),3)+' / '+fx(Dv,3);$('#sF',root).textContent=fm};
+  $('#dd',root).onchange=build;build();window.addEventListener('resize',run);return()=>window.removeEventListener('resize',run);
+},
+mc(root){
+  root.innerHTML='<div class="ctl">'+rng('p1','p₁',0,1,0.05,0.8)+rng('p2','p₂',0,1,0.05,0.6)+rng('p3','p₃',0,1,0.05,0.7)+'<label><span>N</span><select id="N"><option>1000</option><option selected>10000</option><option>100000</option></select></label><div class="btns"><button class="btn lt" id="go">'+tr('Модельдеу','Моделировать')+'</button></div></div><div class="figs one">'+fig('c1',''+tr('P* тәжірибе саны өскенде (x осі — логарифмдік)','P* с ростом числа опытов (ось x — логарифмическая)')+'')+'</div><div class="stats">'+stat('sP','P* (модель)')+stat('sI',''+tr('Сенімді аралық','Доверительный интервал')+'')+stat('sA','P (формула)')+stat('sR',''+tr('Формула аралықта ма','Формула в интервале?')+'')+'</div>';
+  const run=()=>{const p1=V(root,'p1'),p2=V(root,'p2'),p3=V(root,'p3'),N=+$('#N',root).value;const PA=p1*(1-(1-p2*p3)**2);let m=0;const trc=[];
+    for(let i=1;i<=N;i++){if(Math.random()<p1){const a=Math.random()<p2&&Math.random()<p3,b=Math.random()<p2&&Math.random()<p3;if(a||b)m++}if(i>=10&&(i%Math.max(1,Math.floor(i/60))===0||i===N))trc.push([i,m/i])}
+    const P=m/N,e=1.96*Math.sqrt(P*(1-P)/N),ok=PA>=P-e&&PA<=P+e;
+    const [ctx,W,H]=fit($('#c1',root));ctx.clearRect(0,0,W,H);const pd={l:14,r:14,t:30,b:26};const X=n=>pd.l+Math.log10(n/10)/Math.log10(N/10)*(W-pd.l-pd.r);const lo=Math.max(0,PA-0.25),hi=Math.min(1,PA+0.25);const Y=v=>H-pd.b-(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo)*(H-pd.t-pd.b);
+    ctx.fillStyle='rgba(255,255,255,.07)';ctx.beginPath();trc.forEach(([n,v],i)=>{const d=1.96*Math.sqrt(PA*(1-PA)/n);i?ctx.lineTo(X(n),Y(PA+d)):ctx.moveTo(X(n),Y(PA+d))});for(let i=trc.length-1;i>=0;i--){const n=trc[i][0],d=1.96*Math.sqrt(PA*(1-PA)/n);ctx.lineTo(X(n),Y(PA-d))}ctx.fill();
+    ctx.setLineDash([4,4]);ctx.strokeStyle='#ff8a7a';ctx.beginPath();ctx.moveTo(pd.l,Y(PA));ctx.lineTo(W-pd.r,Y(PA));ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle='#fff';ctx.lineWidth=1.4;ctx.beginPath();trc.forEach(([n,v],i)=>i?ctx.lineTo(X(n),Y(v)):ctx.moveTo(X(n),Y(v)));ctx.stroke();
+    ctx.fillStyle='#777';ctx.font='12px "Inter Tight",system-ui,sans-serif';ctx.fillText('10',pd.l,H-8);ctx.textAlign='right';ctx.fillText(N.toLocaleString('ru'),W-pd.r,H-8);ctx.fillText('P = '+PA.toFixed(4),W-pd.r,Y(PA)-6);ctx.textAlign='left';
+    $('#sP',root).textContent=fx(P);$('#sI',root).textContent='['+fx(P-e,3)+'; '+fx(P+e,3)+']';$('#sA',root).textContent=fx(PA);const r=$('#sR',root);r.textContent=ok?tr('иә','да'):''+tr('жоқ (5% жағдай)','нет (5% случаев)')+'';r.className=ok?'ok':'bad'};
+  $('#go',root).onclick=run;bindR(root,['p1','p2','p3'],run);$('#N',root).onchange=run;run();window.addEventListener('resize',run);return()=>window.removeEventListener('resize',run);
+},
+walk(root){
+  root.innerHTML='<div class="ctl">'+rng('M',''+tr('M қадам','M шагов')+'',5,60,1,20)+rng('N',''+tr('Жүргінші','Пешеходов')+'',100,3000,100,1000)+'<div class="btns"><button class="btn lt" id="go">'+tr('Қайта бастау','Заново')+'</button></div></div><div class="figs">'+fig('c1',''+tr('Жолдар (40 жүргінші)','Пути (40 пешеходов)')+'')+fig('c2',''+tr('Қазіргі орындар және N(0; k)','Текущие положения и N(0; k)')+'')+'</div><div class="stats">'+stat('sK',''+tr('Қадам k','Шаг k')+'')+stat('sX','⟨x⟩ (0)')+stat('sX2','⟨x²⟩ (= k)')+stat('sA','⟨|x|⟩ (≈√(2k/π))')+'</div>';
+  let raf=0,tm=0;
+  const start=()=>{cancelAnimationFrame(raf);const M=V(root,'M'),N=V(root,'N');const pos=new Int32Array(N),paths=Array.from({length:40},()=>[0]);let k=0;
+    const step=()=>{for(let i=0;i<N;i++)pos[i]+=Math.random()<0.5?1:-1;for(let i=0;i<40;i++)paths[i].push(pos[i]);k++;draw()};
+    const draw=()=>{const [ctx,W,H]=fit($('#c1',root));ctx.clearRect(0,0,W,H);const P={l:14,r:14,t:30,b:26};const lim=Math.max(6,Math.ceil(2.6*Math.sqrt(M)));const X=i=>P.l+i/M*(W-P.l-P.r),Y=v=>(P.t+H-P.b)/2-v/lim*(H-P.t-P.b)/2;
+      ctx.strokeStyle='#2a2a2a';ctx.beginPath();ctx.moveTo(P.l,Y(0));ctx.lineTo(W-P.r,Y(0));ctx.stroke();ctx.lineWidth=1;
+      paths.forEach((p,j)=>{ctx.strokeStyle=j===0?'#ff8a7a':'rgba(255,255,255,.35)';ctx.beginPath();p.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));ctx.stroke()});
+      ctx.fillStyle='#777';ctx.font='12px "Inter Tight",system-ui,sans-serif';ctx.fillText('0',P.l,H-8);ctx.textAlign='right';ctx.fillText(M+tr(' қадам',' шагов'),W-P.r,H-8);ctx.textAlign='left';
+      const arr=Array.from(pos);drawHist($('#c2',root),arr,-lim-1,lim+1,lim+1,k?(x=>npdf(x,0,Math.sqrt(k))):null);
+      $('#sK',root).textContent=k+' / '+M;$('#sX',root).textContent=fx(mean(arr),3);$('#sX2',root).textContent=fx(mean(arr.map(v=>v*v)),2);$('#sA',root).textContent=fx(mean(arr.map(Math.abs)),3)+' ('+fx(Math.sqrt(2*k/Math.PI),2)+')'};
+    let last=0;const loop=t=>{if(k<M&&t-last>110){step();last=t}if(k<M)raf=requestAnimationFrame(loop)};draw();raf=requestAnimationFrame(loop);root._draw=draw};
+  $('#go',root).onclick=start;bindR(root,['M','N'],()=>{clearTimeout(tm);tm=setTimeout(start,200)});start();const rs=()=>root._draw&&root._draw();window.addEventListener('resize',rs);return()=>{cancelAnimationFrame(raf);window.removeEventListener('resize',rs)};
+},
+queue(root){
+  root.innerHTML='<div class="ctl">'+rng('l','λ, 1/мин',0.1,3,0.05,0.95)+rng('t','t, мин',0.2,3,0.1,1)+rng('sp',''+tr('Жылдамдық','Скорость')+'',1,20,1,4)+'<div class="btns"><button class="btn" id="go">'+tr('Қайта бастау','Заново')+'</button></div></div><div class="figs one">'+fig('c1',''+tr('Соңғы 30 минут: желі жұмысы және қоңыраулар','Последние 30 минут: работа линии и звонки')+'')+'</div><div class="stats">'+stat('sT',''+tr('Уақыт, мин','Время, мин')+'')+stat('sA',''+tr('Келді','Пришло')+'')+stat('sS',tr('Қызмет','Обслужено'))+stat('sR','P_отк модель')+stat('sF','P_отк формула')+'</div>';
+  let raf=0,st;
+  const reset=()=>{st={t:0,next:-Math.log(1-Math.random())/V(root,'l'),free:0,ev:[],busy:[],a:0,s:0,r:0}};
+  const tick=(dt)=>{const l=V(root,'l'),to=V(root,'t');const end=st.t+dt;while(st.next<=end){const t=st.next;st.a++;if(t>=st.free){const s=-Math.log(1-Math.random())*to;st.free=t+s;st.busy.push([t,t+s]);st.s++;st.ev.push([t,1])}else{st.r++;st.ev.push([t,0])}st.next=t-Math.log(1-Math.random())/l}st.t=end;const cut=st.t-30;st.ev=st.ev.filter(e=>e[0]>cut);st.busy=st.busy.filter(b=>b[1]>cut)};
+  const draw=()=>{const [ctx,W,H]=fit($('#c1',root));ctx.clearRect(0,0,W,H);const P={l:14,r:14,t:40,b:30};const t0=st.t-30;const X=t=>P.l+(t-t0)/30*(W-P.l-P.r);
+    const yb=P.t+20,hb=(H-P.t-P.b)*0.45;ctx.fillStyle='#777';ctx.font='12px "Inter Tight",system-ui,sans-serif';ctx.fillText(tr('Желі','Линия'),P.l,yb-6);ctx.strokeStyle='#2a2a2a';ctx.strokeRect(P.l+.5,yb+.5,W-P.l-P.r,hb);
+    for(const b of st.busy){const x0=Math.max(P.l,X(b[0])),x1=Math.min(W-P.r,X(Math.min(b[1],st.t)));if(x1>x0){ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillRect(x0,yb+2,x1-x0,hb-3)}}
+    const yc=yb+hb+(H-P.b-yb-hb)/2+4;ctx.fillStyle='#777';ctx.fillText(tr('Қоңыраулар','Звонки'),P.l,yc-16);
+    for(const e of st.ev){const x=X(e[0]);ctx.beginPath();ctx.arc(x,yc,4,0,7);if(e[1]){ctx.fillStyle='#fff';ctx.fill()}else{ctx.strokeStyle='#ff8a7a';ctx.lineWidth=1.4;ctx.stroke()}}
+    ctx.fillStyle='#777';ctx.textAlign='right';ctx.fillText(st.t.toFixed(1)+' мин',W-P.r,H-8);ctx.textAlign='left';ctx.fillText((Math.max(0,t0)).toFixed(1),P.l,H-8);
+    const l=V(root,'l'),mu=1/V(root,'t');$('#sT',root).textContent=st.t.toFixed(0);$('#sA',root).textContent=st.a;$('#sS',root).textContent=st.s;$('#sR',root).textContent=st.a?fx(st.r/st.a):'—';$('#sF',root).textContent=fx(l/(l+mu))};
+  let last=0;const loop=t=>{const dt=last?Math.min(0.1,(t-last)/1000):0;last=t;tick(dt*V(root,'sp'));draw();raf=requestAnimationFrame(loop)};
+  reset();raf=requestAnimationFrame(loop);$('#go',root).onclick=reset;bindR(root,['l','t','sp'],()=>{});['l','t'].forEach(i=>$('#'+i,root).addEventListener('change',reset));
+  return()=>cancelAnimationFrame(raf);
+},
+plan(root){
+  root.innerHTML='<div class="ctl">'+rng('s',''+tr('σ (сынамадан)','σ (из пробы)')+'',0.5,6,0.1,2.8)+rng('e',''+tr('ε дәлдік','точность ε')+'',0.02,1,0.01,0.1)+'<label><span>β</span><select id="b"><option value="1.645">0.90</option><option value="1.96" selected>0.95</option><option value="2.576">0.99</option></select></label><div class="btns"><button class="btn lt" id="go">'+tr('Тексеру: N рет кезу','Проверить: N блужданий')+'</button></div></div><div class="figs one">'+fig('c1',''+tr('Қажетті N және дәлдік ε (екі ось логарифмдік)','Нужное N и точность ε (обе оси логарифмические)')+'')+'</div><div class="stats">'+stat('sN','N = (tσ/ε)²')+stat('sC','N (Чебышев)')+stat('sR',''+tr('Тексеру: ⟨|x|⟩, M = 20','Проверка: ⟨|x|⟩, M = 20')+'')+stat('sT',''+tr('Дәл мән','Точное значение')+'')+'</div>';
+  const exact=(()=>{let s=0,c=1;for(let k=0;k<=20;k++){if(k)c=c*(21-k)/k;s+=Math.abs(2*k-20)*c}return s/2**20})();
+  const calc=()=>{const s=V(root,'s'),e=V(root,'e'),t=+$('#b',root).value,beta=t===1.645?0.9:t===1.96?0.95:0.99;const N=Math.ceil((t*s/e)**2),Nc=Math.ceil(s*s/((1-beta)*e*e));
+    $('#sN',root).textContent=N.toLocaleString('ru');$('#sC',root).textContent=Nc.toLocaleString('ru');$('#sT',root).textContent=exact.toFixed(3);
+    const [ctx,W,H]=fit($('#c1',root));ctx.clearRect(0,0,W,H);const P={l:14,r:14,t:30,b:26};const e0=0.02,e1=1,lx=v=>P.l+Math.log(v/e0)/Math.log(e1/e0)*(W-P.l-P.r);const n0=1,n1=1e8,ly=v=>H-P.b-Math.log(Math.max(v,1)/n0)/Math.log(n1/n0)*(H-P.t-P.b);
+    const curve=(fn,col,dash)=>{ctx.setLineDash(dash);ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.beginPath();for(let i=0;i<=100;i++){const ee=e0*Math.pow(e1/e0,i/100);i?ctx.lineTo(lx(ee),ly(fn(ee))):ctx.moveTo(lx(ee),ly(fn(ee)))}ctx.stroke();ctx.setLineDash([])};
+    curve(ee=>(t*s/ee)**2,'#fff',[]);curve(ee=>s*s/((1-beta)*ee*ee),'#ff8a7a',[5,4]);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(lx(e),ly(N),4,0,7);ctx.fill();
+    ctx.fillStyle='#777';ctx.font='12px "Inter Tight",system-ui,sans-serif';ctx.fillText('ε = 0.02',P.l,H-8);ctx.textAlign='right';ctx.fillText('ε = 1',W-P.r,H-8);ctx.fillText(''+tr('қалыпты: ақ · Чебышев: қызыл','нормальная: белая · Чебышев: красная')+'',W-P.r,P.t-8);ctx.textAlign='left';return N};
+  $('#go',root).onclick=()=>{const N=Math.min(calc(),400000),t=+$('#b',root).value;let s=0,s2=0;for(let i=0;i<N;i++){let x=0;for(let j=0;j<20;j++)x+=Math.random()<0.5?1:-1;x=Math.abs(x);s+=x;s2+=x*x}const m=s/N,sd=Math.sqrt((s2-N*m*m)/(N-1)),h=t*sd/Math.sqrt(N);const r=$('#sR',root);r.textContent=m.toFixed(3)+' ± '+h.toFixed(3);r.className=Math.abs(m-exact)<=h?'ok':'bad'};
+  bindR(root,['s','e'],calc);$('#b',root).onchange=calc;calc();window.addEventListener('resize',calc);return()=>window.removeEventListener('resize',calc);
+},
+pilgrim(root){
+  root.innerHTML='<div class="ctl">'+rng('l','ag: λ, 1/мин',0.2,3,0.05,0.95)+rng('t','serv: t, мин',0.2,3,0.1,1)+rng('sp',''+tr('Жылдамдық','Скорость')+'',1,10,1,2)+'</div><div class="figs one"><div class="fig" style="height:330px"><span class="cap">'+tr('Pilgrim графы: транзактілер түйіндер арқылы өтеді','Граф Pilgrim: транзакты проходят через узлы')+'</span><canvas id="c1"></canvas></div></div><div class="stats">'+stat('sA',''+tr('ag: шықты','ag: создано')+'')+stat('sS',''+tr('term: сөйлескендер','term: поговорили')+'')+stat('sR',''+tr('term: бас тартылды','term: отказ')+'')+stat('sP','P_отк модель')+stat('sF','P_отк формула')+'</div>';
+  let raf=0,last=0;const st={t:0,next:0.5,free:0,tr:[],a:0,s:0,r:0,cur:null};
+  const loop=time=>{const dt=last?Math.min(0.05,(time-last)/1000):0;last=time;const sp=V(root,'sp'),l=V(root,'l'),to=V(root,'t');st.t+=dt*sp;
+    while(st.next<=st.t){st.a++;st.tr.push({born:st.next,ph:0,x:0});st.next+=-Math.log(1-Math.random())/l}
+    for(const p of st.tr){p.x+=dt*sp*1.6;if(p.ph===0&&p.x>=1){if(st.t>=st.free){p.ph=1;p.until=st.t+(-Math.log(1-Math.random())*to);st.free=p.until;st.s++}else{p.ph=2;st.r++}p.x=0}else if(p.ph===1&&p.x>=1&&st.t>=p.until){p.ph=3;p.x=0}else if((p.ph===2||p.ph===3)&&p.x>=1){p.dead=1}}
+    st.tr=st.tr.filter(p=>!p.dead);draw(l,to);raf=requestAnimationFrame(loop)};
+  const draw=(l,to)=>{const [ctx,W,H]=fit($('#c1',root));ctx.clearRect(0,0,W,H);const cy=H/2+10;const N={ag:[W*0.1,cy],key:[W*0.34,cy],serv:[W*0.62,cy-H*0.22],ok:[W*0.88,cy-H*0.22],no:[W*0.88,cy+H*0.24]};
+    ctx.strokeStyle='#333';ctx.lineWidth=1;const ln=(a,b)=>{ctx.beginPath();ctx.moveTo(...N[a]);ctx.lineTo(...N[b]);ctx.stroke()};ln('ag','key');ln('key','serv');ln('serv','ok');ln('key','no');
+    const busy=st.t<st.free;ctx.lineWidth=1.3;ctx.strokeStyle='#ddd';ctx.fillStyle='#0f0f0f';
+    ctx.beginPath();ctx.arc(...N.ag,18,0,7);ctx.fill();ctx.stroke();
+    ctx.beginPath();const [kx,ky]=N.key;ctx.moveTo(kx,ky-20);ctx.lineTo(kx+20,ky);ctx.lineTo(kx,ky+20);ctx.lineTo(kx-20,ky);ctx.closePath();ctx.fill();ctx.stroke();
+    const [sx,sy]=N.serv;ctx.fillStyle=busy?'rgba(255,255,255,.85)':'#0f0f0f';ctx.fillRect(sx-24,sy-18,48,36);ctx.strokeRect(sx-24,sy-18,48,36);
+    for(const k of ['ok','no']){const [x,y]=N[k];ctx.fillStyle='#0f0f0f';ctx.fillRect(x-18,y-14,36,28);ctx.strokeStyle=k==='no'?'#ff8a7a':'#ddd';ctx.strokeRect(x-18,y-14,36,28)}
+    ctx.fillStyle='#9a9a9a';ctx.font='12px "Inter Tight",system-ui,sans-serif';ctx.textAlign='center';
+    ctx.fillText('ag',N.ag[0],N.ag[1]+36);ctx.fillText('key',kx,ky+38);ctx.fillText('serv',sx,sy+36);ctx.fillText('term ✓',N.ok[0],N.ok[1]+32);ctx.fillText('term ✗',N.no[0],N.no[1]+32);
+    ctx.fillStyle='#fff';ctx.font='500 13px "Inter Tight",system-ui,sans-serif';ctx.fillText(st.a,N.ag[0],N.ag[1]+5);ctx.fillText(st.s,N.ok[0],N.ok[1]+5);ctx.fillStyle='#ff8a7a';ctx.fillText(st.r,N.no[0],N.no[1]+5);ctx.textAlign='left';
+    const lerp=(a,b,u)=>[N[a][0]+(N[b][0]-N[a][0])*u,N[a][1]+(N[b][1]-N[a][1])*u];
+    for(const p of st.tr){let q;const u=Math.min(1,p.x);if(p.ph===0)q=lerp('ag','key',u);else if(p.ph===1)q=lerp('key','serv',u);else if(p.ph===2)q=lerp('key','no',u);else q=lerp('serv','ok',u);ctx.beginPath();ctx.arc(q[0],q[1],3.5,0,7);ctx.fillStyle=p.ph===2?'#ff8a7a':'#fff';ctx.fill()}
+    $('#sA',root).textContent=st.a;$('#sS',root).textContent=st.s;$('#sR',root).textContent=st.r;$('#sP',root).textContent=st.s+st.r?fx(st.r/(st.s+st.r)):'—';$('#sF',root).textContent=fx(l/(l+1/to))};
+  bindR(root,['l','t','sp'],()=>{});raf=requestAnimationFrame(loop);return()=>cancelAnimationFrame(raf);
+}
+};
+
+/* ---------- pages ---------- */
+const CPP_KZ=`// Pilgrim: бас тартуы бар бір арналы ЖҚЖ (8-зертхана, 1-нұсқа)
+// Оқулықтағы 9.4 мысалы негізінде. Түйін параметрлерінің ретін
+// өз Pilgrim нұсқаңның анықтамалығымен тексер.
+#include <Pilgrim.h>
+forward
+{
+  int fw;
+  modbeg("Телефон желісі", 105, 100000, (long)time(NULL),
+         none, 103, none, 104, 2);
+  ag("Қоңырау көзі", 101, none, expo, 1.0 / 0.95,   // орташа келу аралығы, мин
+     none, none, 102);
+  network(dummy, dummy)
+  {
+    top(102):                       // key: желі бос па?
+      if (addr[103]->tn < 1) fw = 103; else fw = 105;
+      key("Желі бос па", fw);
+      place;
+    top(103):                       // serv: 1 арна, expo, 1 мин
+      serv("Телефон желісі", 1, none, expo, 1.0,
+           none, none, 104);
+      place;
+    top(104):
+      term("Сөйлескендер");
+      place;
+    top(105):
+      term("Бас тартылғандар");
+      place;
+    fault(123);
+  }
+  modend("pilgrim.rep", 1, 6, page);
+  return 0;
+}`;
+const CPP_RU=CPP_KZ
+  .replace('// Pilgrim: бас тартуы бар бір арналы ЖҚЖ (8-зертхана, 1-нұсқа)','// Pilgrim: одноканальная СМО с отказами (лаба 8, вариант 1)')
+  .replace('// Оқулықтағы 9.4 мысалы негізінде. Түйін параметрлерінің ретін\n// өз Pilgrim нұсқаңның анықтамалығымен тексер.','// По примеру 9.4 из учебника. Порядок параметров узлов\n// сверь со справкой своей версии Pilgrim.')
+  .replace(/Телефон желісі/g,'Телефонная линия').replace('Қоңырау көзі','Источник звонков').replace('// орташа келу аралығы, мин','// средний интервал прихода, мин')
+  .replace('// key: желі бос па?','// key: линия свободна?').replace('"Желі бос па"','"Линия свободна"').replace('// serv: 1 арна, expo, 1 мин','// serv: 1 канал, expo, 1 мин')
+  .replace('Сөйлескендер','Поговорили').replace('Бас тартылғандар','Получили отказ');
+const CPP=()=>tr(CPP_KZ,CPP_RU);
+
+function lab(n){const b=LABS[n-1];return LANG==='ru'?Object.assign({},b,LABS_RU[n]):b}
+function words(t){return t}
+function chrome(){
+  document.documentElement.lang=LANG==='ru'?'ru':'kk';
+  document.querySelector('meta[name=description]').setAttribute('content',tr('«Компьютерлік модельдеу» пәнінің 10 зертханалық жұмысы: теория, интерактивті демо, Google Colab коды және дәптер үлгісі.','10 лабораторных работ по «Компьютерному моделированию»: теория, интерактивные демо, код для Google Colab и образец тетради.'));
+  $('.lang').setAttribute('aria-label',tr('Тіл','Язык'));
+  $('#nav').innerHTML=[['#labs',tr('Зертханалар','Лабораторные')],['#how',tr('Қалай оқу керек','Как заниматься')],['#lab-6','Монте-Карло'],['#lab-8',tr('ЖҚЖ','СМО')]].map(([h,t])=>'<a href="'+h+'">'+t+'</a>').join('');
+  $('#hbtn').textContent=tr('Бастау','Начать');
+  $('.skip').textContent=tr('Мазмұнға өту','К содержанию');
+  $('#f1').textContent=tr('kezdeisoq® · «Компьютерлік модельдеу» пәнінің зертханалық жұмыстары','kezdeisoq® · лабораторные работы по дисциплине «Компьютерное моделирование»');
+  $('#f2').textContent=tr('Код Google Colab-та тексерілген: Python 3, numpy, scipy, matplotlib','Код проверен в Google Colab: Python 3, numpy, scipy, matplotlib');
+  document.querySelectorAll('.lang button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.l===LANG);b.classList.toggle('on',b.dataset.l===LANG)});
+}
+
+function home(){
+  const icons={a:'<svg viewBox="0 0 16 16" fill="none" stroke="#bbb" aria-hidden="true"><circle cx="8" cy="8" r="6"/></svg>',b:'<svg viewBox="0 0 16 16" fill="none" stroke="#bbb" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11"/></svg>',c:'<svg viewBox="0 0 16 16" fill="none" stroke="#bbb" aria-hidden="true"><path d="M8 2 L14 13 H2 Z"/></svg>',d:'<svg viewBox="0 0 16 16" fill="none" stroke="#bbb" aria-hidden="true"><path d="M8 1.5 L13.5 4.75 V11.25 L8 14.5 L2.5 11.25 V4.75 Z"/></svg>'};
+  const flow=tr([['Мақсат','Не істейміз, нұсқа деректері.'],['Теория','Формулалар және қарапайым түсіндірме.'],['Демо','Параметрлерді өзгертіп, нәтижені көр.'],['Код','Colab-қа көшіріп, іске қос.'],['Дәптер','Қолмен не жазу керек.'],['Қорғау','Оқытушы сұрақтары және жауаптар.']],
+    [['Цель','Что делаем, данные варианта.'],['Теория','Формулы и простое объяснение.'],['Демо','Меняй параметры и смотри результат.'],['Код','Скопируй в Colab и запусти.'],['Тетрадь','Что написать от руки.'],['Защита','Вопросы преподавателя и ответы.']]);
+  return '<section class="hero wrap" id="hero"><h1 class="sw">'+tr('Кездейсоқтықты модельдеу.','Моделируем случайность.')+'<br><span class="g">'+tr('Әр қадамы түсінікті.','Каждый шаг понятен.')+'</span></h1><p class="lead rv" style="--d:.35s">'+tr('«Компьютерлік модельдеу» пәнінің 10 зертханалық жұмысы: теория қарапайым тілмен, тірі демо, Google Colab-қа арналған код және дәптерге не жазу керек.','10 лабораторных работ по «Компьютерному моделированию»: теория простым языком, живые демо, код для Google Colab и что писать в тетрадь.')+'</p><div class="cta rv" style="--d:.5s"><a class="btn lt" href="#lab-1">'+tr('1-зертханадан бастау','Начать с лабы 1')+'</a><a class="btn" href="#labs">'+tr('Барлық зертхана','Все лабораторные')+'</a></div></section>'
+  +'<div class="vid" aria-hidden="true"><video src="hero.mp4" poster="poster.png" autoplay muted loop playsinline></video></div>'
+  +'<div class="wrap"><p class="strip rv"><b>'+tr('Әр зертханада бірдей құрылым.','В каждой лабе одинаковая структура.')+'</b> '+tr('Мақсаттан қорғауға дейін.','От цели до защиты.')+'</p><div class="cells"><div class="rv">'+icons.a+tr('10 зертхана','10 лабораторных')+'</div><div class="rv" style="--d:.08s">'+icons.b+'Python · Colab</div><div class="rv" style="--d:.16s">'+icons.c+tr('Дәптер үлгісі','Образец тетради')+'</div><div class="rv" style="--d:.24s">'+icons.d+tr('Қорғау сұрақтары','Вопросы к защите')+'</div></div></div>'
+  +'<section class="sec wrap" id="labs"><h2 class="sw">'+tr('Барлық зертхана бір жерде.','Все лабораторные в одном месте.')+'<br><span class="g">'+tr('Таңда да, баста.','Выбирай и начинай.')+'</span></h2><p class="lead rv">'+tr('Зертханалар бір-біріне сүйенеді: 1–2 генератор жасайды, 3–5 одан керекті таралуды алады, 6–9 сол сандармен нақты жүйелерді модельдейді, 10 — дайын пакетпен.','Лабораторные опираются друг на друга: 1–2 строят генератор, 3–5 получают из него нужные распределения, 6–9 моделируют реальные системы, 10 — готовым пакетом.')+'</p>'
+  +'<div class="grid">'+LABS.map((b,i)=>{const l=lab(b.n);return '<a class="card rv" style="--d:'+((i%4)*0.08)+'s" href="#lab-'+l.n+'"><div class="pan"><span class="no">'+tr('Зертхана ','Лаба ')+l.n+'</span>'+ic(l.shape)+'</div><h3>'+l.title+'</h3><p>'+l.short+'</p></a>'}).join('')+'</div></section>'
+  +'<section class="sec wrap" id="how"><h2 class="sw">'+tr('Қалай оқу керек.','Как заниматься.')+'<br><span class="g">'+tr('Алты қадам, әр зертханада.','Шесть шагов в каждой лабе.')+'</span></h2><p class="lead rv">'+tr('Ретімен жүр: алдымен не істейтініңді түсін, демода өз қолыңмен ойнап көр, сосын кодты Colab-та іске қос та, нәтижені дәптерге көшір.','Иди по порядку: сначала пойми, что делаешь, поиграй с демо, потом запусти код в Colab и перепиши результат в тетрадь.')+'</p>'
+  +'<div class="flow">'+flow.map((f,i)=>'<div class="rv" style="--d:'+(i*0.07)+'s"><b>'+f[0]+'</b>'+f[1]+'</div>').join('')+'</div></section>';
+}
+
+function labPage(l){
+  const prev=LABS[l.n-2]&&lab(l.n-1),next=LABS[l.n]&&lab(l.n+1);
+  const py=(document.getElementById((LANG==='ru'?'pyru':'py')+l.n)||{}).textContent||'';const out=(document.getElementById((LANG==='ru'?'outru':'out')+l.n)||{}).textContent||'';
+  const secs=tr([['aim','Мақсат','Зертхана '+l.n],['theory','Теория','Не білу керек'],['demo','Демо','Өзгертіп көр'],['code','Код','Google Colab'],['nb','Дәптер','Қолмен жазу'],['qa','Қорғау','Сұрақтар мен жауаптар']],
+    [['aim','Цель','Лабораторная '+l.n],['theory','Теория','Что нужно знать'],['demo','Демо','Попробуй сам'],['code','Код','Google Colab'],['nb','Тетрадь','Пишем от руки'],['qa','Защита','Вопросы и ответы']]);
+  const S=(k,body)=>{const [id,t,s]=secs[k];return '<section class="part wrap" id="'+id+'"><div class="lbl"><h2 class="sw">'+t+'</h2><p class="rv">'+s+'</p></div><div class="body rv">'+body+'</div></section>'};
+  return '<div class="lhead wrap"><a class="back" href="#labs">← '+tr('Барлық зертханалар','Все лабораторные')+'</a><h1 class="sw">'+l.title+'.<br><span class="g">'+l.sub+'</span></h1><div class="chips">'+l.chips.map((c,i)=>'<span class="chip rv" style="--d:'+(0.3+i*0.06)+'s">'+c+'</span>').join('')+'</div></div>'
+  +'<nav class="snav" aria-label="'+tr('Бөлімдер','Разделы')+'"><div class="wrap">'+secs.map(([a,b])=>'<a href="#lab-'+l.n+'" data-go="'+a+'">'+b+'</a>').join('')+'</div></nav>'
+  +S(0,l.aim+BOX(tr('Нұсқа туралы','О варианте'),l.variant))
+  +S(1,l.theory)
+  +S(2,'<div class="demo" id="demobox"></div><p class="hintp">'+l.demoHint+'</p>')
+  +S(3,'<p>'+tr('Colab-та жаңа блокнот аш, кодты бір ұяшыққа қой да, <strong>Shift + Enter</strong> бас. Кітапханалар Colab-та бар, ештеңе орнатудың қажеті жоқ.','Открой в Colab новый блокнот, вставь код в одну ячейку и нажми <strong>Shift + Enter</strong>. Библиотеки в Colab уже есть, ничего устанавливать не нужно.')+'</p><ol class="steps">'+l.code.map(s=>'<li>'+s+'</li>').join('')+'</ol>'
+    +'<div class="code"><div class="hd">lab'+l.n+'.py<span class="sp"></span><a class="btn" href="https://colab.research.google.com/#create=true" target="_blank" rel="noopener">'+tr('Colab ашу','Открыть Colab')+'</a><button type="button" class="btn" data-copy="py">'+tr('Көшіру','Копировать')+'</button></div><pre tabindex="0" aria-label="Python">'+hl(py)+'</pre></div>'
+    +(l.cpp?'<div class="code"><div class="hd">pilgrim_model.cpp — Visual C++ + Pilgrim<span class="sp"></span><button type="button" class="btn" data-copy="cpp">'+tr('Көшіру','Копировать')+'</button></div><pre tabindex="0" aria-label="C++">'+esc(CPP())+'</pre></div>':'')
+    +'<div class="code out"><div class="hd">'+tr('Күтілетін нәтиже (seed бекітілген, сенде сәл басқаша болуы мүмкін)','Ожидаемый результат (seed зафиксирован, у тебя может немного отличаться)')+'</div><pre tabindex="0">'+esc(out)+'</pre></div>')
+  +S(4,'<div class="nb"><h3 class="nbh">'+tr('Зертханалық жұмыс № ','Лабораторная работа № ')+l.n+'</h3><ol>'+l.nb.map(s=>'<li>'+s+'</li>').join('')+'</ol></div>')
+  +S(5,l.qa.map(([q,a])=>'<details><summary>'+q+'</summary><div>'+a+'</div></details>').join(''))
+  +'<div class="wrap pn">'+(prev?'<a class="rv" href="#lab-'+prev.n+'">← '+tr('Алдыңғы','Предыдущая')+'<b>'+prev.n+'. '+prev.title+'</b></a>':'<span></span>')+(next?'<a class="nx rv" href="#lab-'+next.n+'">'+tr('Келесі','Следующая')+' →<b>'+next.n+'. '+next.title+'</b></a>':'<a class="nx rv" href="#labs">'+tr('Соңы','Конец')+' →<b>'+tr('Барлық зертханалар','Все лабораторные')+'</b></a>')+'</div>';
+}
+
+/* ---------- motion ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function split(el){
+  let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const parts=c.textContent.split(/(\s+)/);const f=document.createDocumentFragment();parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}const w=document.createElement('span');w.className='w';const inner=document.createElement('span');inner.textContent=p;inner.style.setProperty('--d',(i++*0.055)+'s');w.appendChild(inner);f.appendChild(w)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};
+  el.setAttribute('aria-label',el.textContent);walk(el);el.querySelectorAll('.w').forEach(w=>w.setAttribute('aria-hidden','true'));
+}
+let io=null;
+function animate(root){
+  if(io)io.disconnect();
+  root.querySelectorAll('.sw').forEach(split);
+  if(RM||!('IntersectionObserver' in window)){root.querySelectorAll('.sw,.rv,.card').forEach(e=>e.classList.add('in'));return}
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px',threshold:0});
+  root.querySelectorAll('.sw,.rv').forEach(e=>io.observe(e));
+}
+const hero={el:null};
+function onScroll(){
+  hdr.classList.toggle('sc',scrollY>8);
+  if(RM)return;
+  const h=hero.el;if(h&&h.isConnected){const y=Math.min(scrollY,700);h.style.setProperty('--y',y);}
+  document.querySelectorAll('.sec .sw.in, .part .sw.in').forEach(t=>{const r=t.getBoundingClientRect();const p=Math.max(0,Math.min(1,(140-r.top)/260));t.style.setProperty('--up',p.toFixed(3))});
+}
+
+let cleanup=null,spy=null;
+function route(keep){
+  if(cleanup){cleanup();cleanup=null}if(spy){spy.disconnect();spy=null}
+  const y=scrollY;const h=location.hash.slice(1);const m=h.match(/^lab-(\d+)$/);const app=$('#app');chrome();
+  app.classList.remove('pg');void app.offsetWidth;app.classList.add('pg');
+  if(m&&LABS[m[1]-1]){const l=lab(+m[1]);app.innerHTML=labPage(l);document.title=tr('Зертхана ','Лаба ')+l.n+' · '+tr('Компьютерлік модельдеу','Компьютерное моделирование');window.scrollTo(0,keep?y:0);
+    try{cleanup=DEMOS[l.demo]($('#demobox'))}catch(e){$('#demobox').innerHTML='<p style="padding:18px">'+tr('Демо жүктелмеді.','Демо не загрузилось.')+'</p>'}
+    app.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy==='cpp'?CPP():(document.getElementById((LANG==='ru'?'pyru':'py')+l.n)||{}).textContent||''));
+    app.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.dataset.go);t.scrollIntoView({behavior:RM?'auto':'smooth'});const f=t.querySelector('h2');if(f){f.setAttribute('tabindex','-1');f.focus({preventScroll:true})}});
+    const links=app.querySelectorAll('.snav a');spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>{const on=a.dataset.go===e.target.id;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})})},{rootMargin:'-40% 0px -55% 0px'});app.querySelectorAll('.part').forEach(s=>spy.observe(s));
+    hero.el=null;
+  }else{app.innerHTML=home();document.title=tr('Компьютерлік модельдеу','Компьютерное моделирование');hero.el=$('#hero');const v=app.querySelector('video');if(v){if(RM){v.removeAttribute('autoplay');v.pause()}else v.play&&v.play().catch(()=>{})}
+    if(keep)window.scrollTo(0,y);else if(h==='labs'||h==='how'){requestAnimationFrame(()=>document.getElementById(h).scrollIntoView())}else window.scrollTo(0,0)}
+  animate(app);onScroll();
+}
+const hdr=$('#top');
+$('.skip').onclick=e=>{e.preventDefault();const t=document.querySelector('#app h1')||$('#app');t.setAttribute('tabindex','-1');t.focus()};
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{if(LANG===b.dataset.l)return;LANG=b.dataset.l;try{localStorage.setItem('lang',LANG)}catch(e){}route(true)});
+window.addEventListener('hashchange',()=>route(false));window.addEventListener('scroll',onScroll,{passive:true});route(false);
+}
+</script>
+</body>
+</html>
