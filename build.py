@@ -11,5 +11,6 @@ for i in range(1, 11):
     blocks.append(f'<script type="text/plain" id="pyru{i}">{pyr}</script>')
     blocks.append(f'<script type="text/plain" id="outru{i}">{outr}</script>')
 t = t.replace('/*LABS_RU*/', pathlib.Path('labs_ru.js').read_text())
+t = t.replace('/*EXTRAS*/', pathlib.Path('extras.js').read_text())
 pathlib.Path('index.html').write_text(t.replace('<!--PYCODE-->', '\n'.join(blocks)))
 print('ok', len(t))

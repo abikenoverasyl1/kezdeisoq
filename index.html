@@ -189,6 +189,94 @@ details>div{padding:0 0 18px;color:#c4c4c4}
 .snav a::after{content:"";position:absolute;left:10px;right:10px;bottom:6px;height:1px;background:#fff;transform:scaleX(0);transition:transform .35s ease}
 .snav a.on::after{transform:scaleX(1)}
 @media(prefers-reduced-motion:reduce){.w>span,.rv,.sw{transform:none!important;opacity:1!important;transition:none!important}.card .pan svg *{stroke-dashoffset:0}.pg>*{animation:none}#hero h1,#hero .lead,#hero .cta,.vid{translate:none;opacity:1}}
+
+/* search */
+.sbtn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 10px 0 12px;border:1px solid var(--line2);border-radius:9px;background:#121212;color:var(--mid);font:14px "Inter Tight",system-ui,sans-serif;cursor:pointer}
+.sbtn:hover{color:#fff;border-color:#3a3a3a}.sbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5}
+kbd{font:11px "JetBrains Mono",monospace;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:#bdbdbd;background:#151515}
+body.lock{overflow:hidden}
+.sx{position:fixed;inset:0;z-index:70;background:rgba(5,5,5,.72);backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:flex-start;padding:10vh 16px 16px}
+.sx[hidden]{display:none}
+.sxb{width:min(640px,100%);max-height:72vh;display:flex;flex-direction:column;background:#141414;border:1px solid var(--line2);border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden;animation:pop .22s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+.sxi{display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--line)}
+.sxi svg{width:18px;height:18px;fill:none;stroke:var(--mid);stroke-width:1.5;flex:none}
+.sxi input{flex:1;height:56px;background:none;border:0;outline:0;color:#fff;font:17px "Inter Tight",system-ui,sans-serif}
+.sxr{overflow-y:auto;padding:6px}
+.sxh{font-size:12px;color:var(--dim);padding:8px 10px 4px}
+.sxo{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:10px 12px;color:var(--ink);cursor:pointer;font:inherit}
+.sxo.on{background:#1f1f1f}
+.sxw{font-size:12px;color:var(--dim)}.sxt{font-weight:500;font-size:15px}.sxx{font-size:13.5px;color:#b5b5b5;line-height:1.45}
+mark{background:rgba(255,255,255,.16);color:#fff;border-radius:3px;padding:0 1px}
+.sxe{padding:22px 14px;color:var(--mid);font-size:14px}
+.sxf{display:flex;gap:16px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
+details.flash{background:rgba(255,255,255,.06);transition:background 1.5s}
+/* ai */
+.aifab{position:fixed;right:20px;bottom:20px;z-index:55;display:flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 14px;border-radius:24px;border:1px solid #fff;background:linear-gradient(#f4f4f4,#cfcfcf);color:#111;font:500 14px "Inter Tight",system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.aifab svg{width:18px;height:18px;fill:#111}
+.aifab:hover{background:#fff}
+.aifab[aria-expanded=true]{opacity:0;pointer-events:none}
+.aip{position:fixed;right:20px;bottom:20px;z-index:56;width:min(400px,calc(100vw - 24px));height:min(620px,calc(100vh - 100px));display:flex;flex-direction:column;background:#121212;border:1px solid var(--line2);border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.65);overflow:hidden;animation:pop .22s ease}
+.aip[hidden]{display:none}
+.aitop{display:flex;align-items:center;gap:8px;padding:12px 12px 12px 16px;border-bottom:1px solid var(--line)}
+.aitop>div{flex:1}.aitop h2{font-size:16px;letter-spacing:-.01em}.aitop span{font-size:12px;color:var(--dim)}
+.btn.sm{height:30px;padding:0 10px;font-size:13px}
+.aix{width:36px;height:36px;border:0;background:none;color:var(--mid);font-size:16px;border-radius:8px;cursor:pointer}.aix:hover{background:#1c1c1c;color:#fff}
+.ailog{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:14.5px;line-height:1.55}
+.aiw{color:#cfcfcf;background:#171717;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.aiw b{color:#fff;font-weight:500}
+.msg{max-width:88%;padding:9px 13px;border-radius:12px;word-wrap:break-word}
+.msg.me{align-self:flex-end;background:#e9e9e9;color:#111;border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:#1b1b1b;border:1px solid var(--line);border-bottom-left-radius:4px;color:#e6e6e6}
+.msg.err{color:var(--bad)}
+.msg .li{display:block;padding-left:14px;position:relative;margin:3px 0}.msg .li::before{content:"";position:absolute;left:3px;top:.7em;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.7}
+.msg code{background:#262626}
+.typing{display:flex;align-items:center;gap:10px;color:var(--mid);font-size:13px}
+.dots{display:inline-flex;gap:4px}.dots i{width:6px;height:6px;border-radius:50%;background:#aaa;animation:dt 1s infinite ease-in-out}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dt{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.aichips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.aichips:empty{display:none}
+.aic{border:1px solid var(--line2);background:#161616;color:#d8d8d8;border-radius:16px;padding:6px 11px;font:13px "Inter Tight",system-ui,sans-serif;cursor:pointer;text-align:left}.aic:hover{border-color:#444;color:#fff}
+.aif{display:flex;gap:8px;align-items:flex-end;padding:10px 12px;border-top:1px solid var(--line)}
+.aif textarea{flex:1;resize:none;min-height:40px;max-height:140px;background:#181818;border:1px solid var(--line2);border-radius:10px;color:#fff;font:15px/1.4 "Inter Tight",system-ui,sans-serif;padding:9px 12px;outline:0}
+.aif textarea:focus{border-color:#555}
+.aisend{width:40px;height:40px;flex:none;border-radius:10px;border:0;background:#eee;cursor:pointer;display:flex;align-items:center;justify-content:center}.aisend svg{width:16px;height:16px;fill:none;stroke:#111;stroke-width:1.8}
+.ainote{font-size:11.5px;color:var(--dim);padding:0 14px 10px;margin:0;line-height:1.4}
+.qact{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+/* trainer */
+.tpage{padding-top:48px;min-height:70vh}.tpage h1{margin-top:22px}
+.trbox{margin-top:34px;max-width:900px}
+.trh{font-size:18px;margin:26px 0 14px;letter-spacing:-.02em}.trh:first-child{margin-top:0}
+.trl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.trc{text-align:left;display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid var(--line2);border-radius:10px;background:#111;color:var(--ink);cursor:pointer;font:inherit;transition:border-color .2s,background .2s}
+.trc span{font-size:12px;color:var(--dim)}.trc b{font-weight:500;font-size:14.5px;line-height:1.3}.trc i{font-style:normal;font-size:12.5px;color:var(--mid)}
+.trc.on{border-color:#e6e6e6;background:#1a1a1a}.trc:hover{border-color:#555}
+.trrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.trf{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mid)}
+.trf select{height:36px;background:#161616;border:1px solid var(--line2);border-radius:7px;color:#fff;font:15px "Inter Tight",system-ui,sans-serif;padding:0 10px}
+.trck input{width:18px;height:18px;accent-color:#e6e6e6}
+.trgo{display:flex;align-items:center;gap:14px;margin-top:26px;flex-wrap:wrap}.trgo .btn{height:44px;padding:0 20px;font-size:15px}
+.trhint{font-size:14px;color:var(--mid)}
+.trtop{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--mid);font-variant-numeric:tabular-nums}
+.trbar{flex:1;height:4px;background:#222;border-radius:2px;overflow:hidden}.trbar i{display:block;height:100%;background:#eee;transition:width .4s ease}
+.trt{border:1px solid var(--line2);border-radius:6px;padding:2px 8px;color:#fff}
+.card3{margin-top:18px;border:1px solid var(--line2);border-radius:14px;background:linear-gradient(180deg,#171717,#111);padding:26px;min-height:220px;animation:pop .3s ease}
+.card3.flip{animation:flip .45s ease}
+@keyframes flip{0%{transform:perspective(900px) rotateX(10deg);opacity:.4}100%{transform:none;opacity:1}}
+.ctag{display:block;font-size:12.5px;color:var(--dim);margin-bottom:8px}
+.cqq{font-size:clamp(19px,2.4vw,24px);line-height:1.3;letter-spacing:-.02em;font-weight:500}
+.cyl{display:flex;flex-direction:column;gap:8px;margin-top:20px;font-size:13px;color:var(--mid)}
+.cyl textarea{background:#0f0f0f;border:1px solid var(--line2);border-radius:9px;color:#fff;font:15px/1.5 "Inter Tight",system-ui,sans-serif;padding:10px 12px;resize:vertical}
+.ca{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);color:#d8d8d8}
+.cmine{margin-top:16px;padding:14px;border:1px dashed var(--line2);border-radius:10px}
+.grade{margin-top:10px;background:#1b1b1b;border-radius:8px;padding:10px 12px;font-size:14.5px}
+#aigr{margin-top:10px}
+.trbtn .btn{height:44px;padding:0 18px}.btn.bd{border-color:#5a2a26;color:#ffb3a8}
+.trbtn kbd{margin-left:4px}
+.trdone .score{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}.score b{font-size:clamp(56px,9vw,88px);font-weight:600;letter-spacing:-.05em;line-height:1}.score span{color:var(--mid)}
+@media(max-width:860px){.sbtn kbd,.sbtn .sl{display:none}.sbtn{padding:0 10px}}
+@media(max-width:420px){#hbtn{display:none}}
+@media(max-width:640px){.aifab .fl{display:none}.aifab{padding:0 15px}.aip{right:8px;left:8px;bottom:8px;width:auto;height:calc(100dvh - 76px)}.card3{padding:18px}.trbtn .btn{flex:1}}
 @media(max-width:860px){.part{grid-template-columns:minmax(0,1fr);gap:16px}.flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}.nav{display:none}.bar .sp{flex:1}}
 @media(max-width:640px){.vid{aspect-ratio:4/3;margin-top:6px}.cells{grid-template-columns:repeat(2,minmax(0,1fr))}.cells>div:nth-child(3){border-left:0}.cells>div:nth-child(n+3){border-top:1px solid var(--line)}.figs{grid-template-columns:minmax(0,1fr)}.fig{border-left:0;border-top:1px solid var(--line)}.fig:first-child{border-top:0}.fig{height:260px}.pn{grid-template-columns:minmax(0,1fr)}.nb{padding:20px 16px 18px 40px}.nb::before{left:28px}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.vid{margin-top:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -201,12 +289,16 @@ details>div{padding:0 0 18px;color:#c4c4c4}
     <a class="logo" href="#home" aria-label="kezdeisoq — басты бет">kezdeisoq<sup>®</sup></a>
     <nav class="nav" id="nav" aria-label="Негізгі"></nav>
     <span class="sp"></span>
+    <button type="button" class="sbtn" id="sbtn"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 L14 14"/></svg><span class="sl">Іздеу</span><kbd>Ctrl K</kbd></button>
     <div class="lang" role="group" aria-label="Тіл / Язык"><button type="button" data-l="kz">KZ</button><button type="button" data-l="ru">RU</button></div>
     <a class="btn lt" href="#lab-1" id="hbtn">Бастау</a>
   </div>
 </header>
 <main id="app" tabindex="-1"></main>
 <footer><div class="wrap"><span id="f1"></span><span id="f2"></span></div></footer>
+<div class="sx" id="sx" hidden role="dialog" aria-modal="true"><div class="sxb"><div class="sxi"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 L14 14"/></svg><input id="sxq" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="sxr" aria-autocomplete="list"><kbd>Esc</kbd></div><div class="sxr" id="sxr" role="listbox"></div><div class="sxf" id="sxf"></div></div></div>
+<button type="button" class="aifab" id="aifab" aria-expanded="false" aria-controls="aip"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 L11.6 7.4 L17 9 L11.6 10.6 L10 16 L8.4 10.6 L3 9 L8.4 7.4 Z"/><circle cx="16" cy="3.5" r="1.3"/></svg><span class="fl">ИИ</span></button>
+<section class="aip" id="aip" hidden aria-labelledby="aih"><div class="aitop"><div><h2 id="aih">ИИ</h2><span id="aictx"></span></div><button type="button" class="btn sm" id="aiclr"></button><button type="button" class="aix" id="aiclose">✕</button></div><div class="ailog" id="ailog" aria-live="polite"></div><div class="aichips" id="aichips"></div><form id="aif" class="aif"><textarea id="aiq" rows="1"></textarea><button type="submit" class="aisend" id="aisend"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8 H13 M9 4 L13 8 L9 12"/></svg></button></form><p class="ainote" id="ainote"></p></section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="text/plain" id="py1"># 1-зертхана: Лемердің мультипликативті генераторы (1-нұсқа)
@@ -2020,12 +2112,13 @@ function chrome(){
   document.documentElement.lang=LANG==='ru'?'ru':'kk';
   document.querySelector('meta[name=description]').setAttribute('content',tr('«Компьютерлік модельдеу» пәнінің 10 зертханалық жұмысы: теория, интерактивті демо, Google Colab коды және дәптер үлгісі.','10 лабораторных работ по «Компьютерному моделированию»: теория, интерактивные демо, код для Google Colab и образец тетради.'));
   $('.lang').setAttribute('aria-label',tr('Тіл','Язык'));
-  $('#nav').innerHTML=[['#labs',tr('Зертханалар','Лабораторные')],['#how',tr('Қалай оқу керек','Как заниматься')],['#lab-6','Монте-Карло'],['#lab-8',tr('ЖҚЖ','СМО')]].map(([h,t])=>'<a href="'+h+'">'+t+'</a>').join('');
+  $('#nav').innerHTML=[['#labs',tr('Зертханалар','Лабораторные')],['#trainer',tr('Тренажер','Тренажёр')],['#how',tr('Қалай оқу керек','Как заниматься')]].map(([h,t])=>'<a href="'+h+'">'+t+'</a>').join('');
   $('#hbtn').textContent=tr('Бастау','Начать');
   $('.skip').textContent=tr('Мазмұнға өту','К содержанию');
   $('#f1').textContent=tr('kezdeisoq® · «Компьютерлік модельдеу» пәнінің зертханалық жұмыстары','kezdeisoq® · лабораторные работы по дисциплине «Компьютерное моделирование»');
   $('#f2').textContent=tr('Код Google Colab-та тексерілген: Python 3, numpy, scipy, matplotlib','Код проверен в Google Colab: Python 3, numpy, scipy, matplotlib');
   document.querySelectorAll('.lang button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.l===LANG);b.classList.toggle('on',b.dataset.l===LANG)});
+  extrasChrome();
 }
 
 function home(){
@@ -2057,7 +2150,7 @@ function labPage(l){
     +(l.cpp?'<div class="code"><div class="hd">pilgrim_model.cpp — Visual C++ + Pilgrim<span class="sp"></span><button type="button" class="btn" data-copy="cpp">'+tr('Көшіру','Копировать')+'</button></div><pre tabindex="0" aria-label="C++">'+esc(CPP())+'</pre></div>':'')
     +'<div class="code out"><div class="hd">'+tr('Күтілетін нәтиже (seed бекітілген, сенде сәл басқаша болуы мүмкін)','Ожидаемый результат (seed зафиксирован, у тебя может немного отличаться)')+'</div><pre tabindex="0">'+esc(out)+'</pre></div>')
   +S(4,'<div class="nb"><h3 class="nbh">'+tr('Зертханалық жұмыс № ','Лабораторная работа № ')+l.n+'</h3><ol>'+l.nb.map(s=>'<li>'+s+'</li>').join('')+'</ol></div>')
-  +S(5,l.qa.map(([q,a])=>'<details><summary>'+q+'</summary><div>'+a+'</div></details>').join(''))
+  +S(5,l.qa.map(([q,a])=>'<details><summary>'+q+'</summary><div>'+a+'</div></details>').join('')+'<div class="qact"><a class="btn lt" href="#trainer-'+l.n+'">'+tr('Тренажерде тексеру','Проверить в тренажёре')+'</a><button type="button" class="btn" data-ai="1">'+tr('ИИ маған сұрақ қойсын','Пусть ИИ меня поспрашивает')+'</button></div>')
   +'<div class="wrap pn">'+(prev?'<a class="rv" href="#lab-'+prev.n+'">← '+tr('Алдыңғы','Предыдущая')+'<b>'+prev.n+'. '+prev.title+'</b></a>':'<span></span>')+(next?'<a class="nx rv" href="#lab-'+next.n+'">'+tr('Келесі','Следующая')+' →<b>'+next.n+'. '+next.title+'</b></a>':'<a class="nx rv" href="#labs">'+tr('Соңы','Конец')+' →<b>'+tr('Барлық зертханалар','Все лабораторные')+'</b></a>')+'</div>';
 }
 
@@ -2083,24 +2176,230 @@ function onScroll(){
   document.querySelectorAll('.sec .sw.in, .part .sw.in').forEach(t=>{const r=t.getBoundingClientRect();const p=Math.max(0,Math.min(1,(140-r.top)/260));t.style.setProperty('--up',p.toFixed(3))});
 }
 
+/* ---------- shared text helpers ---------- */
+const strip=h=>{const d=document.createElement('div');d.innerHTML=String(h);return d.textContent.replace(/\s+/g,' ').trim()};
+const SECN=()=>tr({aim:'Мақсат',theory:'Теория',demo:'Демо',code:'Код',nb:'Дәптер',qa:'Қорғау'},{aim:'Цель',theory:'Теория',demo:'Демо',code:'Код',nb:'Тетрадь',qa:'Защита'});
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- search (Ctrl+K) ---------- */
+let IX=null,IXL='',pending=null,sxSel=0,sxRes=[],sxPrev=null;
+function buildIndex(){
+  const ix=[];LABS.forEach(b=>{const l=lab(b.n);
+    ix.push({n:l.n,sec:'aim',t:l.n+'. '+l.title,x:l.sub+' '+l.short+' '+l.chips.join(' · '),w:3});
+    ix.push({n:l.n,sec:'aim',t:l.n+'. '+SECN().aim,x:strip(l.aim)+' '+strip(l.variant),w:1});
+    l.theory.split(/<\/p>|<\/div>|<\/ul>|<\/ol>/).forEach(p=>{const t=strip(p);if(t.length>18)ix.push({n:l.n,sec:'theory',t:l.n+'. '+SECN().theory,x:t,w:1})});
+    l.code.forEach(s=>ix.push({n:l.n,sec:'code',t:l.n+'. '+SECN().code,x:strip(s),w:1}));
+    l.nb.forEach(s=>ix.push({n:l.n,sec:'nb',t:l.n+'. '+SECN().nb,x:strip(s),w:1}));
+    l.qa.forEach(([q,a],i)=>ix.push({n:l.n,sec:'qa',qi:i,t:strip(q),x:strip(a),w:2}));
+  });
+  ix.push({page:'trainer',t:tr('Қорғау тренажері','Тренажёр защиты'),x:tr('Карточкалар, таймер, ұпай, ИИ бағалауы','Карточки, таймер, счёт, оценка ИИ'),w:3});
+  IX=ix;IXL=LANG;
+}
+function sxSearch(q){
+  if(!IX||IXL!==LANG)buildIndex();
+  const terms=q.toLowerCase().split(/\s+/).filter(Boolean);
+  if(!terms.length)return IX.filter(i=>i.w===3);
+  const out=[];for(const it of IX){const T=it.t.toLowerCase(),X=it.x.toLowerCase();let s=0,ok=true;for(const t of terms){const a=T.includes(t),b=X.includes(t);if(!a&&!b){ok=false;break}s+=(a?6:0)+(b?2:0)}if(ok)out.push([s+it.w,it])}
+  return out.sort((a,b)=>b[0]-a[0]).slice(0,30).map(x=>x[1]);
+}
+function hlTxt(s,terms){let e=esc(s);terms.forEach(t=>{if(t.length<2)return;const re=new RegExp('('+esc(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');e=e.replace(re,'<mark>$1</mark>')});return e}
+function snip(x,terms){const L=x.toLowerCase();let i=-1;for(const t of terms){i=L.indexOf(t);if(i>=0)break}if(i<0)return x.slice(0,140)+(x.length>140?'…':'');const a=Math.max(0,i-50);return (a?'…':'')+x.slice(a,a+150)+(a+150<x.length?'…':'')}
+function sxRender(){
+  const q=$('#sxq').value.trim(),terms=q.toLowerCase().split(/\s+/).filter(Boolean);sxRes=sxSearch(q);sxSel=0;
+  const box=$('#sxr');
+  if(!sxRes.length){box.innerHTML='<div class="sxe">'+tr('Ештеңе табылмады. Басқа сөзбен көр: «Пирсон», «период», «χ²».','Ничего не найдено. Попробуй другое слово: «Пирсон», «период», «χ²».')+'</div>';return}
+  box.innerHTML=(q?'':'<div class="sxh">'+tr('Жылдам өту','Быстрый переход')+'</div>')+sxRes.map((it,i)=>{const where=it.page?tr('Бет','Страница'):tr('Зертхана ','Лаба ')+it.n+' · '+SECN()[it.sec];return '<button type="button" class="sxo'+(i===0?' on':'')+'" role="option" id="sxo'+i+'" aria-selected="'+(i===0)+'" data-i="'+i+'"><span class="sxw">'+esc(where)+'</span><span class="sxt">'+hlTxt(it.t,terms)+'</span><span class="sxx">'+hlTxt(snip(it.x,terms),terms)+'</span></button>'}).join('');
+  box.querySelectorAll('.sxo').forEach(b=>{b.onclick=()=>sxGo(+b.dataset.i);b.onmousemove=()=>sxMove(+b.dataset.i,true)});
+  $('#sxq').setAttribute('aria-activedescendant','sxo0');
+}
+function sxMove(i,noScroll){const os=document.querySelectorAll('.sxo');if(!os.length)return;sxSel=(i+os.length)%os.length;os.forEach((o,j)=>{o.classList.toggle('on',j===sxSel);o.setAttribute('aria-selected',j===sxSel)});$('#sxq').setAttribute('aria-activedescendant','sxo'+sxSel);if(!noScroll)os[sxSel].scrollIntoView({block:'nearest'})}
+function sxOpen(){const s=$('#sx');if(!s.hidden)return;sxPrev=document.activeElement;s.hidden=false;document.body.classList.add('lock');$('#sxq').placeholder=tr('Формула, термин, сұрақ… мысалы «Колмогоров»','Формула, термин, вопрос… например «Колмогоров»');$('#sxq').value='';sxRender();setTimeout(()=>$('#sxq').focus(),10)}
+function sxClose(){const s=$('#sx');if(s.hidden)return;s.hidden=true;document.body.classList.remove('lock');if(sxPrev&&sxPrev.focus)sxPrev.focus()}
+function sxGo(i){const it=sxRes[i];if(!it)return;sxClose();if(it.page){location.hash='#'+it.page;return}go(it.n,it.sec,it.qi)}
+function go(n,sec,qi){pending={sec,qi};const h='#lab-'+n;if(location.hash===h)doJump();else location.hash=h}
+function doJump(){if(!pending)return;const p=pending;pending=null;setTimeout(()=>{const el=document.getElementById(p.sec);if(!el)return;el.querySelectorAll('.rv,.sw').forEach(e=>e.classList.add('in'));let t=el;if(p.qi!=null){const d=el.querySelectorAll('details')[p.qi];if(d){d.open=true;t=d;d.classList.add('flash');setTimeout(()=>d.classList.remove('flash'),2200)}}t.scrollIntoView({behavior:RM?'auto':'smooth',block:p.qi!=null?'center':'start'})},80)}
+
+/* ---------- AI ---------- */
+const AI={hist:[],busy:false,last:0,sample:undefined,ctrl:null};
+const POLL='https://text.pollinations.ai/openai';
+async function aiBackend(){
+  if(AI.sample!==undefined)return;
+  if(window.claude&&typeof window.claude.use==='function'){try{AI.sample=await window.claude.use('sample')}catch(e){AI.sample=null}}else AI.sample=null;
+}
+function aiContext(){
+  const m=location.hash.match(/^#lab-(\d+)$/);
+  let s='SITE: kezdeisoq — tutorial website for the university course "Computer Modeling" (Kazakh: «Компьютерлік модельдеу»), Almaty Technological University. It has 10 lab works, each page has sections: aim, theory, live demo, Python code for Google Colab, what to write in the notebook (тетрадь/дәптер), defense questions. There is also a defense trainer page and Ctrl+K search. All labs are solved for variant 1.\nLABS: '+LABS.map(b=>b.n+'. '+lab(b.n).title+' — '+lab(b.n).short).join('\n');
+  if(m&&LABS[m[1]-1]){const l=lab(+m[1]);const py=(document.getElementById((LANG==='ru'?'pyru':'py')+l.n)||{}).textContent||'';const out=(document.getElementById((LANG==='ru'?'outru':'out')+l.n)||{}).textContent||'';
+    s+='\n\nTHE STUDENT IS NOW ON LAB '+l.n+': '+l.title+' — '+l.sub+'\nAIM: '+strip(l.aim)+'\nVARIANT NOTE: '+strip(l.variant)+'\nTHEORY: '+strip(l.theory)+'\nCODE STEPS: '+l.code.map(strip).join(' | ')+'\nNOTEBOOK: '+l.nb.map(strip).join(' | ')+'\nDEFENSE Q&A:\n'+l.qa.map(([q,a])=>'Q: '+strip(q)+'\nA: '+strip(a)).join('\n')+'\nPYTHON CODE:\n'+py+'\nEXPECTED OUTPUT:\n'+out;}
+  else if(location.hash==='#trainer'||/^#trainer-/.test(location.hash))s+='\n\nThe student is on the defense trainer page.';
+  else s+='\n\nThe student is on the home page.';
+  return s;
+}
+function aiSystem(){
+  const lang=LANG==='ru'?'Russian':'Kazakh';
+  return 'You are «kezdeisoq AI», a friendly tutor on a study website. The student says math is hard for them, so explain very simply, step by step, with everyday analogies when useful. Default answer language: '+lang+' (the site language); if the student writes in another language, answer in that language. Keep answers short (under 150 words) unless the student asks for more. Do not use LaTeX or $ signs; write formulas in plain text, e.g. y(n+1) = a·y(n) mod m, χ² = Σ (nᵢ − N·pᵢ)² / (N·pᵢ). Use **bold** sparingly and "- " for lists. For facts about the labs, variant data and code, rely on the CONTEXT below; if something is not there, say so honestly and give a general explanation. Only help with this course, the labs and the site; politely decline unrelated requests.\n\nCONTEXT:\n'+aiContext();
+}
+function wait(ms,onTick){return new Promise(res=>{const end=Date.now()+ms;const t=()=>{const r=end-Date.now();if(r<=0){res();return}onTick&&onTick(Math.ceil(r/1000));setTimeout(t,250)};t()})}
+async function aiAsk(msgs,onStatus){
+  await aiBackend();
+  if(AI.sample){
+    const conv=msgs.filter(m=>m.role!=='system').map(m=>({role:m.role,content:m.content}));
+    conv[0]={role:'user',content:msgs[0].content+'\n\n---\n'+conv[0].content};
+    const r=await AI.sample(conv,{cache:false,modelTier:'quick'});return r.text;
+  }
+  const gap=AI.last+15500-Date.now();
+  if(gap>0)await wait(gap,s=>onStatus&&onStatus(tr('Тегін ИИ лимиті: ','Лимит бесплатного ИИ: ')+s+tr(' с күте тұр',' с, подожди')));
+  for(let attempt=0;attempt<2;attempt++){
+    onStatus&&onStatus(tr('Ойланып жатыр…','Думает…'));AI.last=Date.now();
+    AI.ctrl=new AbortController();const to=setTimeout(()=>AI.ctrl.abort(),70000);
+    let r;try{r=await fetch(POLL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',messages:msgs,private:true}),signal:AI.ctrl.signal})}finally{clearTimeout(to)}
+    if(r.status===429&&attempt===0){await wait(16000,s=>onStatus&&onStatus(tr('Сервер бос емес, ','Сервер занят, ')+s+tr(' с',' с')));continue}
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const j=await r.json();const t=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
+    if(!t)throw new Error('empty');return t;
+  }
+  throw new Error('rate');
+}
+function md(t){
+  let s=esc(String(t).replace(/\\\(|\\\)|\\\[|\\\]/g,'').replace(/\$\$?/g,'')).replace(/\r/g,'');
+  s=s.replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>').replace(/^#{1,4}\s*(.+)$/gm,'<strong>$1</strong>');
+  s=s.split('\n').map(l=>/^\s*[-*•]\s+/.test(l)?'<span class="li">'+l.replace(/^\s*[-*•]\s+/,'')+'</span>':l).join('\n');
+  return s.replace(/\n{2,}/g,'<br><br>').replace(/\n/g,'<br>').replace(/<br>(<span class="li">)/g,'$1').replace(/(<\/span>)<br>/g,'$1');
+}
+function aiChips(){
+  const m=location.hash.match(/^#lab-(\d+)$/);
+  if(m)return tr(['Теорияны қарапайым тілмен түсіндір','Мені қорғауға дайында: 3 сұрақ қой','Кодтың әр бөлігі не істейді?','Дәптерге нені жазу керек?'],['Объясни теорию простыми словами','Подготовь к защите: задай 3 вопроса','Что делает каждая часть кода?','Что написать в тетрадь?']);
+  return tr(['Қай зертханадан бастаған дұрыс?','Монте-Карло әдісі деген не?','Сайтты қалай қолдану керек?'],['С какой лабы лучше начать?','Что такое метод Монте-Карло?','Как пользоваться сайтом?']);
+}
+function aiCtxLabel(){const m=location.hash.match(/^#lab-(\d+)$/);return m?tr('Контекст: зертхана ','Контекст: лаба ')+m[1]:tr('Контекст: бүкіл сайт','Контекст: весь сайт')}
+function aiRender(){
+  $('#aih').textContent=tr('ИИ-көмекші','ИИ-помощник');$('#aictx').textContent=aiCtxLabel();
+  $('#aiq').placeholder=tr('Сұрағыңды жаз…','Напиши вопрос…');$('#aisend').setAttribute('aria-label',tr('Жіберу','Отправить'));$('#aiclose').setAttribute('aria-label',tr('Жабу','Закрыть'));$('#aiclr').textContent=tr('Тазалау','Очистить');
+  $('#ainote').textContent=tr('Тегін ИИ, жауаптарда қате болуы мүмкін. Сұрақтар Pollinations.ai сервисіне жіберіледі.','Бесплатный ИИ, ответы могут ошибаться. Вопросы отправляются в сервис Pollinations.ai.');
+  if(AI.sample)$('#ainote').textContent=tr('Claude жауап береді. Жауаптарда қате болуы мүмкін.','Отвечает Claude. Ответы могут ошибаться.');
+  const log=$('#ailog');
+  if(!AI.hist.length){log.innerHTML='<div class="aiw"><b>'+tr('Сәлем! Мен осы сайт пен зертханалар бойынша көмекшімін.','Привет! Я помощник по этому сайту и лабораторным.')+'</b><br>'+tr('Формуланы түсіндіріп, кодты талдап, қорғауға дайындай аламын. Ашық тұрған зертхана контекстін көремін.','Могу объяснить формулу, разобрать код и подготовить к защите. Я вижу контекст открытой лабы.')+'</div>'}
+  else log.innerHTML=AI.hist.map(m=>'<div class="msg '+(m.role==='user'?'me':'bot')+(m.err?' err':'')+'">'+(m.role==='user'?esc(m.content).replace(/\n/g,'<br>'):md(m.content))+'</div>').join('');
+  if(AI.busy)log.insertAdjacentHTML('beforeend','<div class="msg bot typing"><span class="dots"><i></i><i></i><i></i></span><span id="aist"></span></div>');
+  $('#aichips').innerHTML=AI.hist.length?'':aiChips().map(c=>'<button type="button" class="aic">'+esc(c)+'</button>').join('');
+  $('#aichips').querySelectorAll('.aic').forEach(b=>b.onclick=()=>aiSend(b.textContent));
+  log.scrollTop=log.scrollHeight;
+}
+async function aiSend(text){
+  text=(text||'').trim();if(!text||AI.busy)return;
+  AI.hist.push({role:'user',content:text});AI.busy=true;$('#aiq').value='';aiAutosize();aiRender();
+  const msgs=[{role:'system',content:aiSystem()}].concat(AI.hist.filter(m=>!m.err).slice(-8).map(m=>({role:m.role,content:m.content})));
+  try{const ans=await aiAsk(msgs,s=>{const e=$('#aist');if(e)e.textContent=s});AI.hist.push({role:'assistant',content:ans})}
+  catch(e){AI.hist.push({role:'assistant',err:true,content:tr('ИИ қазір жауап бере алмады. Бірнеше секундтан кейін қайта көр.','ИИ сейчас не ответил. Попробуй ещё раз через несколько секунд.')})}
+  AI.busy=false;aiRender();
+}
+function aiAutosize(){const q=$('#aiq');q.style.height='auto';q.style.height=Math.min(140,q.scrollHeight)+'px'}
+function aiOpen(prefill){const p=$('#aip');if(p.hidden){p.hidden=false;$('#aifab').setAttribute('aria-expanded','true');aiRender()}if(prefill){$('#aiq').value=prefill;aiAutosize()}setTimeout(()=>$('#aiq').focus(),20)}
+function aiClose(){$('#aip').hidden=true;$('#aifab').setAttribute('aria-expanded','false');$('#aifab').focus()}
+
+/* ---------- trainer ---------- */
+const TR={st:'setup',sel:new Set(),count:10,timer:false,deck:[],i:0,ok:[],bad:[],shown:false,tid:0,left:0};
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function trainerPage(){
+  return '<section class="wrap tpage"><a class="back" href="#labs">← '+tr('Барлық зертханалар','Все лабораторные')+'</a><h1 class="sw">'+tr('Қорғау тренажері.','Тренажёр защиты.')+'<br><span class="g">'+tr('Оқытушыдан бұрын өзіңді тексер.','Проверь себя раньше преподавателя.')+'</span></h1><div id="tr" class="trbox rv"></div></section>';
+}
+function trMount(){TR.st='setup';trDraw()}
+function trDraw(){
+  clearInterval(TR.tid);const box=$('#tr');if(!box)return;
+  const best=store.get('trBest',{});
+  if(TR.st==='setup'){
+    const total=[...TR.sel].reduce((s,n)=>s+lab(n).qa.length,0);
+    box.innerHTML='<div class="trs"><h2 class="trh">'+tr('1. Зертханаларды таңда','1. Выбери лабораторные')+'</h2><div class="trl">'+LABS.map(b=>{const l=lab(b.n);const on=TR.sel.has(l.n);return '<button type="button" class="trc'+(on?' on':'')+'" aria-pressed="'+on+'" data-n="'+l.n+'"><span>'+tr('Зертхана ','Лаба ')+l.n+'</span><b>'+l.title+'</b><i>'+l.qa.length+tr(' сұрақ',' вопр.')+(best[l.n]!=null?' · '+tr('ең жақсы ','лучший ')+best[l.n]+'%':'')+'</i></button>'}).join('')+'</div>'
+     +'<div class="trrow"><button type="button" class="btn" id="trall">'+tr('Барлығын таңдау','Выбрать все')+'</button><button type="button" class="btn" id="trnone">'+tr('Тазалау','Сбросить')+'</button></div>'
+     +'<h2 class="trh">'+tr('2. Баптаулар','2. Настройки')+'</h2><div class="trrow"><label class="trf">'+tr('Сұрақ саны','Число вопросов')+'<select id="trcnt"><option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="999">'+tr('Барлығы','Все')+'</option></select></label><label class="trf trck"><input type="checkbox" id="trtim"'+(TR.timer?' checked':'')+'> '+tr('Таймер: әр сұраққа 60 с','Таймер: 60 с на вопрос')+'</label></div>'
+     +'<div class="trgo"><button type="button" class="btn lt" id="trstart">'+tr('Бастау','Начать')+(total?' · '+Math.min(total,TR.count)+tr(' сұрақ',' вопр.'):'')+'</button><span class="trhint" id="trhint">'+(total?'':tr('Кемінде бір зертхананы таңда.','Выбери хотя бы одну лабу.'))+'</span></div></div>';
+    $('#trcnt').value=String(TR.count);
+    box.querySelectorAll('.trc').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;TR.sel.has(n)?TR.sel.delete(n):TR.sel.add(n);trDraw()});
+    $('#trall').onclick=()=>{LABS.forEach(b=>TR.sel.add(b.n));trDraw()};$('#trnone').onclick=()=>{TR.sel.clear();trDraw()};
+    $('#trcnt').onchange=e=>{TR.count=+e.target.value;trDraw()};$('#trtim').onchange=e=>{TR.timer=e.target.checked};
+    $('#trstart').onclick=()=>{if(!TR.sel.size){$('#trhint').textContent=tr('Кемінде бір зертхананы таңда.','Выбери хотя бы одну лабу.');$('#trhint').classList.add('bad');return}
+      const pool=[];[...TR.sel].sort((a,b)=>a-b).forEach(n=>lab(n).qa.forEach(([q,a],i)=>pool.push({n,i})));TR.deck=shuffle(pool).slice(0,TR.count);TR.i=0;TR.ok=[];TR.bad=[];TR.st='card';TR.shown=false;trDraw()};
+    return;
+  }
+  if(TR.st==='card'){
+    const c=TR.deck[TR.i],l=lab(c.n),[q,a]=l.qa[c.i];const pct=TR.i/TR.deck.length*100;
+    box.innerHTML='<div class="trtop"><span>'+(TR.i+1)+' / '+TR.deck.length+'</span><div class="trbar"><i style="width:'+pct+'%"></i></div><span class="ok">✓ '+TR.ok.length+'</span><span class="bad">✗ '+TR.bad.length+'</span>'+(TR.timer?'<span id="trt" class="trt">60</span>':'')+'</div>'
+     +'<div class="card3'+(TR.shown?' flip':'')+'"><div class="cq"><span class="ctag">'+tr('Зертхана ','Лаба ')+l.n+' · '+l.title+'</span><p class="cqq">'+q+'</p>'
+     +(TR.shown?'':'<label class="cyl">'+tr('Жауабыңды жаз (міндетті емес, ИИ бағалайды)','Напиши свой ответ (необязательно, ИИ оценит)')+'<textarea id="trans" rows="3">'+esc(c.mine||'')+'</textarea></label>')+'</div>'
+     +(TR.shown?'<div class="ca"><span class="ctag">'+tr('Дұрыс жауап','Правильный ответ')+'</span><p>'+a+'</p>'+(c.mine?'<div class="cmine"><span class="ctag">'+tr('Сенің жауабың','Твой ответ')+'</span><p>'+esc(c.mine)+'</p><div id="aigr">'+(c.grade?'<div class="grade">'+md(c.grade)+'</div>':'<button type="button" class="btn" id="trai">'+tr('ИИ бағаласын','Пусть ИИ оценит')+'</button>')+'</div></div>':'')+'</div>':'')+'</div>'
+     +'<div class="trrow trbtn">'+(TR.shown?'<button type="button" class="btn bd" id="trno">✗ '+tr('Білмедім','Не знал')+' <kbd>2</kbd></button><button type="button" class="btn lt" id="tryes">✓ '+tr('Білдім','Знал')+' <kbd>1</kbd></button>':'<button type="button" class="btn lt" id="trshow">'+tr('Жауапты ашу','Показать ответ')+' <kbd>Space</kbd></button>')+'<button type="button" class="btn" id="trquit">'+tr('Аяқтау','Завершить')+'</button></div>';
+    const ta=$('#trans');if(ta){ta.oninput=()=>{c.mine=ta.value};}
+    if(!TR.shown){$('#trshow').onclick=trShow;if(TR.timer){TR.left=60;TR.tid=setInterval(()=>{TR.left--;const e=$('#trt');if(e){e.textContent=TR.left;e.classList.toggle('bad',TR.left<=10)}if(TR.left<=0){clearInterval(TR.tid);trShow()}},1000)}}
+    else{$('#tryes').onclick=()=>trMark(true);$('#trno').onclick=()=>trMark(false);const g=$('#trai');if(g)g.onclick=()=>trGrade(c,q,a)}
+    $('#trquit').onclick=()=>{TR.st='done';trDraw()};
+    return;
+  }
+  const n=TR.ok.length+TR.bad.length,p=n?Math.round(TR.ok.length/n*100):0;
+  if(TR.sel.size===1&&n){const k=[...TR.sel][0];if(best[k]==null||p>best[k]){best[k]=p;store.set('trBest',best)}}
+  box.innerHTML='<div class="trdone"><div class="score"><b>'+p+'%</b><span>'+TR.ok.length+' / '+n+tr(' дұрыс',' верно')+'</span></div><p class="lead">'+(p>=85?tr('Керемет! Қорғауға дайынсың.','Отлично! Ты готов к защите.'):p>=60?tr('Жақсы. Қателерді қайталап шық.','Хорошо. Повтори ошибки.'):tr('Теорияны тағы бір рет оқып шық та, қайта көр.','Перечитай теорию и попробуй ещё раз.'))+'</p>'
+   +(TR.bad.length?'<h2 class="trh">'+tr('Қайталау керек','Нужно повторить')+'</h2>'+TR.bad.map(c=>{const l=lab(c.n),[q,a]=l.qa[c.i];return '<details><summary>'+tr('Зерт. ','Лаба ')+l.n+': '+q+'</summary><div>'+a+'</div></details>'}).join(''):'')
+   +'<div class="trrow" style="margin-top:22px">'+(TR.bad.length?'<button type="button" class="btn lt" id="trretry">'+tr('Қателерді қайталау','Повторить ошибки')+'</button>':'')+'<button type="button" class="btn" id="trnew">'+tr('Жаңа сессия','Новая сессия')+'</button></div></div>';
+  const r=$('#trretry');if(r)r.onclick=()=>{TR.deck=shuffle(TR.bad.map(c=>({n:c.n,i:c.i})));TR.i=0;TR.ok=[];TR.bad=[];TR.st='card';TR.shown=false;trDraw()};
+  $('#trnew').onclick=()=>{TR.st='setup';trDraw()};
+}
+function trShow(){clearInterval(TR.tid);const ta=$('#trans');if(ta)TR.deck[TR.i].mine=ta.value.trim();TR.shown=true;trDraw();const y=$('#tryes');if(y)y.focus()}
+function trMark(ok){const c=TR.deck[TR.i];(ok?TR.ok:TR.bad).push(c);TR.i++;TR.shown=false;if(TR.i>=TR.deck.length)TR.st='done';trDraw();const s=$('#trshow')||$('#trnew');if(s)s.focus()}
+async function trGrade(c,q,a){
+  const box=$('#aigr');box.innerHTML='<span class="dots"><i></i><i></i><i></i></span> <span id="grst"></span>';
+  const msgs=[{role:'system',content:'You are a strict but kind university examiner. Compare the student answer with the reference answer. Reply in '+(LANG==='ru'?'Russian':'Kazakh')+', no LaTeX, max 60 words: first line a verdict (✅ correct / 🟡 partly correct / ❌ incorrect), then what is missing or wrong, then one tip.'},{role:'user',content:'Question: '+strip(q)+'\nReference answer: '+strip(a)+'\nStudent answer: '+c.mine}];
+  try{c.grade=await aiAsk(msgs,s=>{const e=$('#grst');if(e)e.textContent=s})}catch(e){c.grade=tr('ИИ қазір жауап бермеді, кейінірек көр.','ИИ сейчас не ответил, попробуй позже.')}
+  if(TR.st==='card'&&TR.deck[TR.i]===c)trDraw();
+}
+document.addEventListener('keydown',e=>{
+  const sx=$('#sx');
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();sx.hidden?sxOpen():sxClose();return}
+  if(!sx.hidden){if(e.key==='Escape'){e.preventDefault();sxClose()}else if(e.key==='ArrowDown'){e.preventDefault();sxMove(sxSel+1)}else if(e.key==='ArrowUp'){e.preventDefault();sxMove(sxSel-1)}else if(e.key==='Enter'){e.preventDefault();sxGo(sxSel)}else if(e.key==='Tab'){e.preventDefault();$('#sxq').focus()}return}
+  if(e.key==='Escape'&&!$('#aip').hidden){aiClose();return}
+  const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||document.activeElement.isContentEditable;
+  if(!typing&&e.key==='/'){e.preventDefault();sxOpen();return}
+  if(!typing&&TR.st==='card'&&$('#tr')){if(!TR.shown&&e.key===' '){e.preventDefault();trShow()}else if(TR.shown&&(e.key==='1'||e.key==='ArrowRight')){e.preventDefault();trMark(true)}else if(TR.shown&&(e.key==='2'||e.key==='ArrowLeft')){e.preventDefault();trMark(false)}}
+});
+function extrasInit(){
+  $('#sx').onclick=e=>{if(e.target.id==='sx')sxClose()};
+  $('#sxq').oninput=sxRender;
+  $('#sbtn').onclick=sxOpen;
+  $('#aifab').onclick=()=>$('#aip').hidden?aiOpen():aiClose();
+  $('#aiclose').onclick=aiClose;
+  $('#aiclr').onclick=()=>{if(AI.busy)return;AI.hist=[];aiRender()};
+  $('#aif').onsubmit=e=>{e.preventDefault();aiSend($('#aiq').value)};
+  $('#aiq').oninput=aiAutosize;
+  $('#aiq').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();aiSend($('#aiq').value)}};
+  aiBackend();
+}
+function extrasChrome(){
+  $('#sbtn .sl').textContent=tr('Іздеу','Поиск');$('#sbtn').setAttribute('aria-label',tr('Іздеу (Ctrl+K)','Поиск (Ctrl+K)'));
+  $('#aifab .fl').textContent=tr('ИИ-көмекші','ИИ-помощник');$('#aifab').setAttribute('aria-label',tr('ИИ-көмекшіні ашу','Открыть ИИ-помощника'));
+  $('#sx').setAttribute('aria-label',tr('Сайт бойынша іздеу','Поиск по сайту'));$('#sxf').innerHTML='<span><kbd>↑</kbd><kbd>↓</kbd> '+tr('таңдау','выбор')+'</span><span><kbd>Enter</kbd> '+tr('өту','перейти')+'</span><span><kbd>Esc</kbd> '+tr('жабу','закрыть')+'</span>';
+  if(!$('#aip').hidden)aiRender();
+}
+
 let cleanup=null,spy=null;
 function route(keep){
   if(cleanup){cleanup();cleanup=null}if(spy){spy.disconnect();spy=null}
   const y=scrollY;const h=location.hash.slice(1);const m=h.match(/^lab-(\d+)$/);const app=$('#app');chrome();
   app.classList.remove('pg');void app.offsetWidth;app.classList.add('pg');
+  const tm=h.match(/^trainer(?:-(\d+))?$/);
+  if(tm){if(tm[1]&&LABS[tm[1]-1]){TR.sel=new Set([+tm[1]])}app.innerHTML=trainerPage();document.title=tr('Тренажер','Тренажёр')+' · '+tr('Компьютерлік модельдеу','Компьютерное моделирование');hero.el=null;window.scrollTo(0,0);trMount();if(!$('#aip').hidden)aiRender();animate(app);onScroll();return}
   if(m&&LABS[m[1]-1]){const l=lab(+m[1]);app.innerHTML=labPage(l);document.title=tr('Зертхана ','Лаба ')+l.n+' · '+tr('Компьютерлік модельдеу','Компьютерное моделирование');window.scrollTo(0,keep?y:0);
     try{cleanup=DEMOS[l.demo]($('#demobox'))}catch(e){$('#demobox').innerHTML='<p style="padding:18px">'+tr('Демо жүктелмеді.','Демо не загрузилось.')+'</p>'}
+    const aib=app.querySelector('[data-ai]');if(aib)aib.onclick=()=>{aiOpen();aiSend(tr('Мені осы зертхананы қорғауға дайында: бір-бірден 3 сұрақ қой, жауабымды күт те, бағала.','Подготовь меня к защите этой лабы: задавай по одному вопросу (всего 3), жди мой ответ и оценивай.'))};
     app.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy==='cpp'?CPP():(document.getElementById((LANG==='ru'?'pyru':'py')+l.n)||{}).textContent||''));
     app.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.dataset.go);t.scrollIntoView({behavior:RM?'auto':'smooth'});const f=t.querySelector('h2');if(f){f.setAttribute('tabindex','-1');f.focus({preventScroll:true})}});
     const links=app.querySelectorAll('.snav a');spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>{const on=a.dataset.go===e.target.id;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})})},{rootMargin:'-40% 0px -55% 0px'});app.querySelectorAll('.part').forEach(s=>spy.observe(s));
     hero.el=null;
   }else{app.innerHTML=home();document.title=tr('Компьютерлік модельдеу','Компьютерное моделирование');hero.el=$('#hero');const v=app.querySelector('video');if(v){if(RM){v.removeAttribute('autoplay');v.pause()}else v.play&&v.play().catch(()=>{})}
     if(keep)window.scrollTo(0,y);else if(h==='labs'||h==='how'){requestAnimationFrame(()=>document.getElementById(h).scrollIntoView())}else window.scrollTo(0,0)}
-  animate(app);onScroll();
+  animate(app);onScroll();doJump();if(!$('#aip').hidden)aiRender();
 }
 const hdr=$('#top');
 $('.skip').onclick=e=>{e.preventDefault();const t=document.querySelector('#app h1')||$('#app');t.setAttribute('tabindex','-1');t.focus()};
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{if(LANG===b.dataset.l)return;LANG=b.dataset.l;try{localStorage.setItem('lang',LANG)}catch(e){}route(true)});
+extrasInit();
 window.addEventListener('hashchange',()=>route(false));window.addEventListener('scroll',onScroll,{passive:true});route(false);
 }
 </script>
