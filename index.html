@@ -162,6 +162,10 @@ details>div{padding:0 0 18px;color:#c4c4c4}
 
 .skip{position:absolute;left:12px;top:-60px;z-index:60;background:#fff;color:#111;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:14px}
 .skip:focus{top:10px}
+.mbtn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 11px;border:1px solid var(--line2);border-radius:9px;background:#121212;color:var(--mid);font:13px "Inter Tight",system-ui,sans-serif;cursor:pointer}
+.mbtn:hover{color:#fff;border-color:#3a3a3a}.mbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5}
+.mbtn i{width:7px;height:7px;border-radius:50%;background:#555;transition:background .2s}
+.mbtn[aria-pressed=true]{color:#fff}.mbtn[aria-pressed=true] i{background:var(--ok)}
 .lang{display:flex;border:1px solid var(--line2);border-radius:9px;padding:2px;background:#121212}
 .lang button{height:30px;min-width:40px;border:0;border-radius:7px;background:none;color:var(--mid);font:500 13px "Inter Tight",system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
 .lang button.on{background:#262626;color:#fff}
@@ -188,7 +192,7 @@ details>div{padding:0 0 18px;color:#c4c4c4}
 .snav a{position:relative}
 .snav a::after{content:"";position:absolute;left:10px;right:10px;bottom:6px;height:1px;background:#fff;transform:scaleX(0);transition:transform .35s ease}
 .snav a.on::after{transform:scaleX(1)}
-@media(prefers-reduced-motion:reduce){.w>span,.rv,.sw{transform:none!important;opacity:1!important;transition:none!important}.card .pan svg *{stroke-dashoffset:0}.pg>*{animation:none}#hero h1,#hero .lead,#hero .cta,.vid{translate:none;opacity:1}}
+html.rm .w>span,html.rm .rv,html.rm .sw{transform:none!important;opacity:1!important;transition:none!important}html.rm .card .pan svg *{stroke-dashoffset:0}html.rm .pg>*{animation:none}html.rm #hero h1,html.rm #hero .lead,html.rm #hero .cta,html.rm .vid{translate:none;opacity:1}
 
 /* search */
 .sbtn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 10px 0 12px;border:1px solid var(--line2);border-radius:9px;background:#121212;color:var(--mid);font:14px "Inter Tight",system-ui,sans-serif;cursor:pointer}
@@ -274,12 +278,13 @@ details.flash{background:rgba(255,255,255,.06);transition:background 1.5s}
 .trbtn .btn{height:44px;padding:0 18px}.btn.bd{border-color:#5a2a26;color:#ffb3a8}
 .trbtn kbd{margin-left:4px}
 .trdone .score{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}.score b{font-size:clamp(56px,9vw,88px);font-weight:600;letter-spacing:-.05em;line-height:1}.score span{color:var(--mid)}
-@media(max-width:860px){.sbtn kbd,.sbtn .sl{display:none}.sbtn{padding:0 10px}}
+@media(max-width:860px){.mbtn .ml{display:none}.sbtn kbd,.sbtn .sl{display:none}.sbtn{padding:0 10px}}
 @media(max-width:420px){#hbtn{display:none}}
 @media(max-width:640px){.aifab .fl{display:none}.aifab{padding:0 15px}.aip{right:8px;left:8px;bottom:8px;width:auto;height:calc(100dvh - 76px)}.card3{padding:18px}.trbtn .btn{flex:1}}
 @media(max-width:860px){.part{grid-template-columns:minmax(0,1fr);gap:16px}.flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}.nav{display:none}.bar .sp{flex:1}}
 @media(max-width:640px){.vid{aspect-ratio:1/1;margin-top:28px}.strip{margin-top:-16px}.cells{grid-template-columns:repeat(2,minmax(0,1fr))}.cells>div:nth-child(3){border-left:0}.cells>div:nth-child(n+3){border-top:1px solid var(--line)}.figs{grid-template-columns:minmax(0,1fr)}.fig{border-left:0;border-top:1px solid var(--line)}.fig:first-child{border-top:0}.fig{height:260px}.pn{grid-template-columns:minmax(0,1fr)}.nb{padding:20px 16px 18px 40px}.nb::before{left:28px}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html.rm *{transition:none!important;scroll-behavior:auto!important}
+html.rm{scroll-behavior:auto}
 </style>
 </head>
 <body>
@@ -290,6 +295,7 @@ details.flash{background:rgba(255,255,255,.06);transition:background 1.5s}
     <nav class="nav" id="nav" aria-label="Негізгі"></nav>
     <span class="sp"></span>
     <button type="button" class="sbtn" id="sbtn"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 L14 14"/></svg><span class="sl">Іздеу</span><kbd>Ctrl K</kbd></button>
+    <button type="button" class="mbtn" id="mbtn" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 11 C4 11 4 5 6 5 S8 11 10 11 S12 5 14 5"/></svg><span class="ml">Анимация</span><i></i></button>
     <div class="lang" role="group" aria-label="Тіл / Язык"><button type="button" data-l="kz">KZ</button><button type="button" data-l="ru">RU</button></div>
     <a class="btn lt" href="#lab-1" id="hbtn">Бастау</a>
   </div>
@@ -1887,7 +1893,7 @@ function hl(src){
     return code+(com?'<span class="c">'+com+'</span>':'');
   }).join('\n');
 }
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>{e.classList.remove('on')},1600)}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>{e.classList.remove('on')},Math.max(1600,t.length*55))}
 function copy(t){navigator.clipboard.writeText(t).then(()=>toast(tr('Көшірілді','Скопировано')),()=>toast(tr('Көшіру мүмкін болмады — кодты белгілеп ал','Не удалось скопировать — выдели код вручную')))}
 function fit(c){const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=Math.max(1,r.width*d);c.height=Math.max(1,r.height*d);const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return [x,r.width,r.height]}
 const fx=(v,n=4)=>Number.isFinite(v)?v.toFixed(n):'—';
@@ -2119,6 +2125,7 @@ function chrome(){
   $('#f2').textContent=tr('Код Google Colab-та тексерілген: Python 3, numpy, scipy, matplotlib','Код проверен в Google Colab: Python 3, numpy, scipy, matplotlib');
   document.querySelectorAll('.lang button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.l===LANG);b.classList.toggle('on',b.dataset.l===LANG)});
   extrasChrome();
+  applyMotion();
 }
 
 function home(){
@@ -2155,7 +2162,11 @@ function labPage(l){
 }
 
 /* ---------- motion ---------- */
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SYS_RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let MOT=(()=>{try{return localStorage.getItem('motion')||'auto'}catch(e){return 'auto'}})();
+let RM=MOT==='on'?false:MOT==='off'?true:SYS_RM;
+function applyMotion(){RM=MOT==='on'?false:MOT==='off'?true:SYS_RM;document.documentElement.classList.toggle('rm',RM);const b=document.getElementById('mbtn');if(b){b.setAttribute('aria-pressed',String(!RM));const t=RM?tr('Анимация өшірулі — қосу','Анимация выключена — включить'):tr('Анимация қосулы — өшіру','Анимация включена — выключить');b.title=t;b.setAttribute('aria-label',t)}}
+applyMotion();
 function split(el){
   let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const parts=c.textContent.split(/(\s+)/);const f=document.createDocumentFragment();parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}const w=document.createElement('span');w.className='w';const inner=document.createElement('span');inner.textContent=p;inner.style.setProperty('--d',(i++*0.055)+'s');w.appendChild(inner);f.appendChild(w)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};
   el.setAttribute('aria-label',el.textContent);walk(el);el.querySelectorAll('.w').forEach(w=>w.setAttribute('aria-hidden','true'));
@@ -2400,8 +2411,10 @@ function route(keep){
 const hdr=$('#top');
 $('.skip').onclick=e=>{e.preventDefault();const t=document.querySelector('#app h1')||$('#app');t.setAttribute('tabindex','-1');t.focus()};
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{if(LANG===b.dataset.l)return;LANG=b.dataset.l;try{localStorage.setItem('lang',LANG)}catch(e){}route(true)});
+$('#mbtn').onclick=()=>{MOT=RM?'on':'off';try{localStorage.setItem('motion',MOT)}catch(e){}applyMotion();route(true);toast(RM?tr('Анимация өшірілді','Анимация выключена'):tr('Анимация қосылды','Анимация включена'))};
 extrasInit();
 window.addEventListener('hashchange',()=>route(false));window.addEventListener('scroll',onScroll,{passive:true});route(false);
+if(SYS_RM&&MOT==='auto'){setTimeout(()=>toast(tr('Жүйеде анимация өшірулі. Қосу үшін жоғарыдағы «Анимация» батырмасын бас.','В системе выключена анимация. Включи её кнопкой «Анимация» вверху.')),1200)}
 }
 </script>
 </body>
